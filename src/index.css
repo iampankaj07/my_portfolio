@@ -10,6 +10,12 @@
 html {
   scroll-behavior: smooth;
   font-family: 'Outfit', sans-serif;
+  background-color: #0f172a; /* bg-slate-900 */
+}
+
+body {
+  background-color: #0f172a; /* bg-slate-900 */
+  color: white;
 }
 
 .reveal {

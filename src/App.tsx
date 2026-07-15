@@ -25,7 +25,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <div className="min-h-screen bg-slate-900 text-white overflow-x-hidden">
       <Header isDark={isDark} toggleTheme={toggleTheme} />
       <Hero />
       <About />
