@@ -31,37 +31,42 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-20">
-      <div className="container mx-auto px-4">
-      {projects.length > 0 && (
-          <h2 className="text-3xl font-bold text-center mb-12">Skills & Tech Stack</h2>
-        )}
+    <section id="projects" className="py-20 bg-slate-900 text-white">
+      <div className="container mx-auto px-6">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Featured Projects</h2>
         {loading ? (
-          <p className="text-center text-gray-600">Loading projects...</p>
+          <div className="flex justify-center items-center h-48">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-500"></div>
+          </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="bg-white dark:bg-gray-700 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-1 transition-transform duration-300"
+                className="group bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] animate-slide-up"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="relative h-48">
+                <div className="relative h-48 overflow-hidden">
+                  <div className="absolute inset-0 bg-cyan-500/20 group-hover:bg-transparent transition-colors z-10 duration-500 mix-blend-overlay"></div>
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                <div className="p-8 relative">
+                  <div className="absolute top-0 right-8 -mt-6 bg-slate-900 border border-slate-700 rounded-full p-2 group-hover:border-cyan-500 transition-colors">
+                    <span className="block w-6 h-6 rounded-full bg-cyan-500/20 group-hover:bg-cyan-500/40"></span>
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-cyan-400 transition-colors">{project.title}</h3>
+                  <p className="text-slate-400 mb-6 line-clamp-3">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
+                        className="px-3 py-1 bg-slate-900/50 border border-slate-700 text-cyan-400 rounded-full text-sm font-medium"
                       >
                         {tech}
                       </span>

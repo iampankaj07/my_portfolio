@@ -30,32 +30,36 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience" className="py-20">
-      <div className="container mx-auto px-4">
-      {experiences.length > 0 && (
-          <h2 className="text-3xl font-bold text-center mb-12">Skills & Tech Stack</h2>
-        )}
+    <section id="experience" className="py-20 bg-slate-900 text-white border-t border-slate-800">
+      <div className="container mx-auto px-6">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Professional Journey</h2>
         {loading ? (
-          <p className="text-center text-gray-600">Loading experiences...</p>
+          <div className="flex justify-center items-center h-32">
+            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
+          </div>
         ) : (
           <div className="max-w-3xl mx-auto">
             {experiences.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 pb-12 last:pb-0">
+              <div 
+                key={exp.id} 
+                className="relative pl-8 pb-12 last:pb-0 group animate-slide-up"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
                 {index !== experiences.length - 1 && (
-                  <div className="absolute left-[11px] top-0 h-full w-0.5 bg-primary"></div>
+                  <div className="absolute left-[11px] top-0 h-full w-0.5 bg-cyan-500/30 group-hover:bg-cyan-500 transition-colors"></div>
                 )}
-                <div className="absolute left-0 top-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center">
-                  <FaBriefcase size={14} className="text-white" />
+                <div className="absolute left-0 top-0 w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-300 z-10">
+                  <FaBriefcase size={12} className="text-white" />
                 </div>
-                <div className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg ml-6">
-                  <div className="flex flex-wrap justify-between items-center mb-2">
-                    <h3 className="text-xl font-semibold">{exp.position}</h3>
-                    <span className="text-primary text-sm font-medium">
+                <div className="bg-slate-800 border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] p-6 rounded-xl ml-6">
+                  <div className="flex flex-wrap justify-between items-center mb-3">
+                    <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">{exp.position}</h3>
+                    <span className="text-cyan-400 text-sm font-semibold px-3 py-1 bg-cyan-500/10 rounded-full border border-cyan-500/20">
                       {exp.period}
                     </span>
                   </div>
-                  <h4 className="text-gray-600 dark:text-gray-300 mb-4">{exp.company}</h4>
-                  <p className="text-gray-700 dark:text-gray-300">{exp.description}</p>
+                  <h4 className="text-lg text-slate-300 font-medium mb-4">{exp.company}</h4>
+                  <p className="text-slate-400 leading-relaxed">{exp.description}</p>
                 </div>
               </div>
             ))}

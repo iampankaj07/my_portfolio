@@ -27,7 +27,7 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
 
   return (
     <header className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+      isScrolled ? 'bg-slate-900/80 backdrop-blur-md border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] text-white' : 'bg-transparent text-white'
     }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">

@@ -12,7 +12,7 @@ const staticProjects: Project[] = [
   {
     id: "1",
     title: "Nepse uncle",
-    description: "A digital assistant designed to simplify trading and investment in the Nepal Stock Exchange (NEPSE).",
+    description: "A robust digital assistant crafted to empower investors on the Nepal Stock Exchange (NEPSE) with live market data tracking and actionable trend analysis.",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=600&auto=format&fit=crop",
     technologies: ["Flutter", "Dart", "REST API"],
     github: "",
@@ -21,7 +21,7 @@ const staticProjects: Project[] = [
   {
     id: "2",
     title: "NEPSE TMS",
-    description: "A mobile application built to streamline user interaction with NEPSE through the Trading Management System.",
+    description: "A high-performance trading platform that streamlines user interaction with NEPSE, enabling real-time stock monitoring and secure, frictionless order management.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
     technologies: ["Flutter", "Dart"],
     github: "",
@@ -30,7 +30,7 @@ const staticProjects: Project[] = [
   {
     id: "3",
     title: "CellPay Mobile App",
-    description: "A fintech app providing digital services for utility payments.",
+    description: "A highly secure and scalable fintech application delivering seamless utility payments and digital services for thousands of daily active users.",
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600&auto=format&fit=crop",
     technologies: ["Flutter", "API Integration"],
     github: "",
@@ -39,7 +39,7 @@ const staticProjects: Project[] = [
   {
     id: "4",
     title: "Paykio Wallet",
-    description: "A fintech app providing digital services for utility payments.",
+    description: "An intuitive digital wallet solution designed to accelerate secure utility payments through seamless third-party API integrations.",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600&auto=format&fit=crop",
     technologies: ["Flutter", "Dart"],
     github: "",
@@ -66,7 +66,7 @@ const staticProjects: Project[] = [
   {
     id: "7",
     title: "Pos Restro",
-    description: "A complete package for restaurant accounting and an app for ordering food by the waiter.",
+    description: "An end-to-end restaurant management ecosystem featuring a seamless mobile ordering app for waiters and a robust Laravel backend for accounting and operations.",
     image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600&auto=format&fit=crop",
     technologies: ["Flutter", "Laravel", "PHP"],
     github: "",
