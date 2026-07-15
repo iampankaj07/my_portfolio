@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
 import { getSkills } from "../services/skillsServices"; // Replace with your actual service to get skills
+import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useState, useEffect } from "react";
 
 interface Skill {
   id: string;
@@ -29,10 +30,12 @@ const Skills = () => {
     fetchSkills();
   }, []);
 
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
-    <section id="skills" className="py-20 bg-slate-800 text-white border-y border-slate-700">
+    <section id="skills" className="py-20 bg-slate-800 text-white border-y border-slate-700" ref={ref}>
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Technical Arsenal</h2>
+        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Technical Arsenal</h2>
         {loading ? (
           <div className="flex justify-center items-center h-32">
             <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
@@ -42,10 +45,10 @@ const Skills = () => {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {skills.map((skill, index) => (
-              <div 
-                key={skill.id} 
-                className="group relative flex flex-col items-center bg-slate-900 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] animate-slide-up"
-                style={{ animationDelay: `${index * 50}ms` }}
+              <div
+                key={skill.id}
+                className={`group relative flex flex-col items-center bg-slate-900 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
+                style={{ transitionDelay: `${index * 50}ms` }}
               >
                 <div className="mb-4 relative">
                   <div className="absolute inset-0 bg-cyan-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500"></div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaBriefcase } from "react-icons/fa";
 import { getExperiences } from "../services/experienceServices";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 interface Experience {
   id: string;
@@ -29,10 +30,12 @@ const Experience = () => {
     fetchExperiences();
   }, []);
 
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
-    <section id="experience" className="py-20 bg-slate-900 text-white border-t border-slate-800">
+    <section id="experience" className="py-20 bg-slate-900 text-white border-t border-slate-800" ref={ref}>
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Professional Journey</h2>
+        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Professional Journey</h2>
         {loading ? (
           <div className="flex justify-center items-center h-32">
             <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
@@ -42,8 +45,8 @@ const Experience = () => {
             {experiences.map((exp, index) => (
               <div 
                 key={exp.id} 
-                className="relative pl-8 pb-12 last:pb-0 group animate-slide-up"
-                style={{ animationDelay: `${index * 100}ms` }}
+                className={`relative pl-8 pb-12 last:pb-0 group reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {index !== experiences.length - 1 && (
                   <div className="absolute left-[11px] top-0 h-full w-0.5 bg-cyan-500/30 group-hover:bg-cyan-500 transition-colors"></div>

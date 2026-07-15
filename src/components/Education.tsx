@@ -1,4 +1,5 @@
 import { FaGraduationCap } from "react-icons/fa";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 interface EducationItem {
   id: string;
@@ -29,15 +30,21 @@ const educations: EducationItem[] = [
 ];
 
 const Education = () => {
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
-    <section id="education" className="py-20 bg-slate-900 text-white">
+    <section id="education" className="py-20 bg-slate-900 text-white" ref={ref}>
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
+        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>
           Education
         </h2>
         <div className="max-w-3xl mx-auto">
           {educations.map((edu, index) => (
-            <div key={edu.id} className="relative pl-8 pb-12 last:pb-0 group">
+            <div 
+              key={edu.id} 
+              className={`relative pl-8 pb-12 last:pb-0 group reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
               {index !== educations.length - 1 && (
                 <div className="absolute left-[11px] top-0 h-full w-0.5 bg-cyan-500"></div>
               )}

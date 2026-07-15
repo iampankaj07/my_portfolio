@@ -26,8 +26,8 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
   ];
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-slate-900/80 backdrop-blur-md border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] text-white' : 'bg-transparent text-white'
+    <header className={`fixed w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      isScrolled ? 'bg-slate-900/80 backdrop-blur-md border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] text-white py-2' : 'bg-transparent text-white py-4'
     }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
@@ -40,9 +40,10 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
               <a
                 key={item.label}
                 href={item.href}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                className="relative text-slate-300 hover:text-cyan-400 transition-colors group"
               >
                 {item.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 ease-out group-hover:w-full"></span>
               </a>
             ))}
             <button

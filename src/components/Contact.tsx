@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaEnvelope, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
 import { sendEmail } from "../services/emailServices"; // EmailJS service
 import { saveToFirebase } from "../services/contactServices"; // Firebase service
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -39,37 +40,39 @@ const Contact = () => {
     });
   };
 
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
-    <section id="contact" className="py-20">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">Get in Touch</h2>
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+    <section id="contact" className="py-20 bg-slate-900 text-white" ref={ref}>
+      <div className="container mx-auto px-6">
+        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Get in Touch</h2>
+        <div className={`grid md:grid-cols-2 gap-12 max-w-6xl mx-auto reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '200ms' }}>
           <div>
-            <h3 className="text-2xl font-semibold mb-6">Contact Information</h3>
+            <h3 className="text-2xl font-bold mb-6 text-cyan-400">Contact Information</h3>
             <div className="space-y-6">
-              <div className="flex items-start">
-                <FaEnvelope className="w-6 h-6 text-primary mt-1 mr-4" />
+              <div className="flex items-start group">
+                <FaEnvelope className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
-                  <h4 className="font-medium mb-1">Email</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <h4 className="font-medium mb-1 text-slate-200">Email</h4>
+                  <p className="text-slate-400">
                     contact@yourdomain.com
                   </p>
                 </div>
               </div>
-              <div className="flex items-start">
-                <FaPhone className="w-6 h-6 text-primary mt-1 mr-4" />
+              <div className="flex items-start group">
+                <FaPhone className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
-                  <h4 className="font-medium mb-1">Phone</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <h4 className="font-medium mb-1 text-slate-200">Phone</h4>
+                  <p className="text-slate-400">
                     +1 (234) 567-8900
                   </p>
                 </div>
               </div>
-              <div className="flex items-start">
-                <FaMapMarkedAlt className="w-6 h-6 text-primary mt-1 mr-4" />
+              <div className="flex items-start group">
+                <FaMapMarkedAlt className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
-                  <h4 className="font-medium mb-1">Location</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <h4 className="font-medium mb-1 text-slate-200">Location</h4>
+                  <p className="text-slate-400">
                     San Francisco, CA
                   </p>
                 </div>
@@ -81,7 +84,7 @@ const Contact = () => {
             <div>
               <label
                 htmlFor="name"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-slate-300 mb-1"
               >
                 Name
               </label>
@@ -91,14 +94,14 @@ const Contact = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-700"
+                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none"
                 required
               />
             </div>
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-slate-300 mb-1"
               >
                 Email
               </label>
@@ -108,14 +111,14 @@ const Contact = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-700"
+                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none"
                 required
               />
             </div>
             <div>
               <label
                 htmlFor="message"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-slate-300 mb-1"
               >
                 Message
               </label>
@@ -125,16 +128,21 @@ const Contact = () => {
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-700"
+                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none resize-none"
                 required
               ></textarea>
             </div>
             <button
               type="submit"
-              className="w-full bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition-colors"
+              className="w-full bg-cyan-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-cyan-600 transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-cyan-500/20 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2"
               disabled={loading}
             >
-              {loading ? "Sending..." : "Send Message"}
+              {loading ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  Sending...
+                </>
+              ) : "Send Message"}
             </button>
           </form>
 

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
 import { getProjects } from "../services/projectService";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useEffect, useState } from "react";
 
 interface Project {
   id: string;
@@ -30,10 +31,12 @@ const Projects = () => {
     fetchProjects();
   }, []);
 
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
-    <section id="projects" className="py-20 bg-slate-900 text-white">
+    <section id="projects" className="py-20 bg-slate-900 text-white" ref={ref}>
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Featured Projects</h2>
+        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Featured Projects</h2>
         {loading ? (
           <div className="flex justify-center items-center h-48">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-500"></div>
@@ -43,8 +46,8 @@ const Projects = () => {
             {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="group bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] animate-slide-up"
-                style={{ animationDelay: `${index * 100}ms` }}
+                className={`group bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <div className="relative h-48 overflow-hidden">
                   <div className="absolute inset-0 bg-cyan-500/20 group-hover:bg-transparent transition-colors z-10 duration-500 mix-blend-overlay"></div>

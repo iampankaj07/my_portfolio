@@ -110,28 +110,35 @@
 // export default Hero;
 // import { Download, Mail } from 'lucide-react';
 import { FaEnvelope, FaDownload, FaGithub, FaLinkedin } from "react-icons/fa";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function Hero() {
+  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
     < section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-20"
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-20 overflow-hidden relative"
+      ref={ref}
     >
-      <div className="container mx-auto px-6 py-20">
+      {/* Subtle animated background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-glow pointer-events-none"></div>
+
+      <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 animate-fade-in">
+          <h1 className={`text-5xl md:text-7xl font-bold text-white mb-6 reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '100ms' }}>
             Pankaj Dulal
           </h1>
-          <p className="text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold">
+          <p className={`text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '200ms' }}>
             Flutter Developer | Mobile App Developer
           </p>
-          <p className="text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className={`text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '300ms' }}>
             Results-driven Flutter Developer with 5+ years of expertise in
             building scalable, high-performance cross-platform mobile
             applications. Passionate about innovation, continuous learning, and
             delivering exceptional user experiences.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className={`flex flex-col sm:flex-row gap-4 justify-center reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '400ms' }}>
             <a
               href="#contact"
               onClick={(e) => {
