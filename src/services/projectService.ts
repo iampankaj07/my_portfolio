@@ -1,7 +1,4 @@
-import { db } from "../firebaseConfig";
-import { collection, getDocs } from "firebase/firestore";
-
-interface Project {
+export interface Project {
   id: string;
   title: string;
   description: string;
@@ -11,8 +8,92 @@ interface Project {
   demo: string;
 }
 
-// Fetch projects from Firestore
+const staticProjects: Project[] = [
+  {
+    id: "1",
+    title: "Nepse uncle",
+    description: "A digital assistant designed to simplify trading and investment in the Nepal Stock Exchange (NEPSE).",
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart", "REST API"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "2",
+    title: "NEPSE TMS",
+    description: "A mobile application built to streamline user interaction with NEPSE through the Trading Management System.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "3",
+    title: "CellPay Mobile App",
+    description: "A fintech app providing digital services for utility payments.",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "API Integration"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "4",
+    title: "Paykio Wallet",
+    description: "A fintech app providing digital services for utility payments.",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "5",
+    title: "AmejPay Wallet",
+    description: "A developing fintech app aimed at providing digital transactions for various payments.",
+    image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "6",
+    title: "StayOrFly",
+    description: "A hotel and flight booking app.",
+    image: "https://images.unsplash.com/photo-1436491865332-7a615061c443?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart", "API Integration"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "7",
+    title: "Pos Restro",
+    description: "A complete package for restaurant accounting and an app for ordering food by the waiter.",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Laravel", "PHP"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "8",
+    title: "KoshiKart",
+    description: "An e-commerce app and website.",
+    image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Flutter", "Dart"],
+    github: "",
+    demo: ""
+  },
+  {
+    id: "9",
+    title: "Text Sentiment Analysis",
+    description: "An ML Project to predict sentiment of the Reviews on Books.",
+    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=600&auto=format&fit=crop",
+    technologies: ["Python", "Machine Learning"],
+    github: "",
+    demo: ""
+  }
+];
+
 export const getProjects = async (): Promise<Project[]> => {
-  const snapshot = await getDocs(collection(db, "projects"));
-  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Project));
+  return new Promise((resolve) => {
+    resolve(staticProjects);
+  });
 };
