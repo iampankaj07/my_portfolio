@@ -1,6 +1,7 @@
 import { getProjects } from "../services/projectService";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useEffect, useState } from "react";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 interface Project {
   id: string;
@@ -75,6 +76,30 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
+                  {(project.github || project.demo) && (
+                    <div className="mt-6 flex items-center gap-4 pt-4 border-t border-slate-700/50">
+                      {project.github && (
+                        <a 
+                          href={project.github} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors text-sm font-medium"
+                        >
+                          <FaGithub size={16} /> GitHub
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a 
+                          href={project.demo} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors text-sm font-medium"
+                        >
+                          <FaExternalLinkAlt size={14} /> Live Demo
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
