@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { FaEnvelope, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
 import { sendEmail } from "../services/emailServices"; // EmailJS service
 import { saveToFirebase } from "../services/contactServices"; // Firebase service
@@ -17,6 +17,11 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
     setSuccessMessage("");
+    // animate button ripple
+    const btn = buttonRef.current;
+    if (btn && !prefersReduce()) {
+      btn.classList.add('ripple-active');
+    }
 
     try {
       // Send email via EmailJS
@@ -41,6 +46,12 @@ const Contact = () => {
   };
 
   const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+
+  function prefersReduce() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
   return (
     <section id="contact" className="py-20 bg-slate-900 text-white" ref={ref}>
@@ -133,8 +144,9 @@ const Contact = () => {
               ></textarea>
             </div>
             <button
+              ref={buttonRef}
               type="submit"
-              className="w-full bg-cyan-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-cyan-600 transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-cyan-500/20 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2"
+              className="w-full bg-cyan-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-cyan-600 transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-cyan-500/20 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2 relative overflow-hidden"
               disabled={loading}
             >
               {loading ? (
@@ -142,7 +154,12 @@ const Contact = () => {
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                   Sending...
                 </>
-              ) : "Send Message"}
+              ) : (
+                <>
+                  Send Message
+                  <span className="plane absolute -right-8 opacity-0">✈️</span>
+                </>
+              )}
             </button>
           </form>
 
