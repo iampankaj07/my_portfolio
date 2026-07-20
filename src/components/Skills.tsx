@@ -52,6 +52,8 @@ const Skills = () => {
                   <img
                     src={skill.image}
                     alt={skill.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-14 h-14 object-contain relative z-10 filter group-hover:brightness-110 transition-all"
                   />
                 </div>

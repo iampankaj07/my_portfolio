@@ -1,15 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
-import Testimonials from './components/Testimonials';
+const Testimonials = lazy(() => import('./components/Testimonials'));
 import Skills from './components/Skills';
 import Experience from './components/Experience';
-import Counters from './components/Counters';
+const Counters = lazy(() => import('./components/Counters'));
 import Education from './components/Education';
 import Blog from './components/Blog';
 import Contact from './components/Contact';
+const Footer = lazy(() => import('./components/Footer'));
 
 function App() {
   const [isDark, setIsDark] = useState(false);
@@ -32,13 +33,20 @@ function App() {
       <Hero />
       <About />
       <Projects />
-      <Testimonials />
+      <Suspense fallback={<div className="py-12">Loading...</div>}>
+        <Testimonials />
+      </Suspense>
       <Skills />
       <Experience />
-      <Counters />
+      <Suspense fallback={<div className="py-12">Loading...</div>}>
+        <Counters />
+      </Suspense>
       <Education />
       <Blog />
       <Contact />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

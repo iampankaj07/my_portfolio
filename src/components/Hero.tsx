@@ -181,7 +181,7 @@ export default function Hero() {
             <div className="absolute inset-0 -z-10 flex items-center justify-center">
               <div className="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-40 blur-[36px] gradient-glow"></div>
             </div>
-            <img src="/assets/profile.jpg" alt="Pankaj Dulal" className="w-full h-full object-cover" />
+            <img src="/assets/profile.jpg" alt="Pankaj Dulal" loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
         </div>
 

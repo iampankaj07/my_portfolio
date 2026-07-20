@@ -20,7 +20,7 @@ const Blog = () => {
 
   useEffect(() => {
     const getPosts = async () => {
-      
+
       try {
         const data = await fetchBlogPosts();
 
@@ -66,6 +66,8 @@ const Blog = () => {
                 <img
                   src={post.image}
                   alt={post.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-6">

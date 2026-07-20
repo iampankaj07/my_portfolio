@@ -212,3 +212,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .timeline-node, .timeline-card { transition: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
 }
+
+/* Footer / back-to-top styles */
+.social-icon { color: rgba(226,232,240,0.9); padding: 0.5rem; border-radius: 9999px; transition: transform .24s ease, color .18s ease; }
+.social-icon:hover { transform: translateY(-4px) scale(1.08); color: #2dd4bf; }
+.circle-progress { transition: stroke-dashoffset 0.25s linear; transform-origin: center; }

@@ -12,7 +12,7 @@ export const ProjectCard: React.FC<{ project: any; index?: number }> = ({ projec
             <div className="group">
                 <div className="relative h-48 overflow-hidden project-image-mask">
                     <div className="absolute inset-0 project-overlay z-10 pointer-events-none" aria-hidden></div>
-                    <img src={project.image} alt={project.title} className="w-full h-full object-cover transform transition-transform duration-700" />
+                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="w-full h-full object-cover transform transition-transform duration-700" />
                 </div>
                 <div className="p-6 relative">
                     <h3 className="text-2xl font-bold mb-2 project-title">{project.title}</h3>
