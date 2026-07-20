@@ -171,3 +171,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .project-overlay, .tech-chip, .project-cta { transition: none !important; transform: none !important; opacity: 1 !important; }
 }
+
+/* Timeline styles */
+.timeline-item { position: relative; }
+.timeline-node { transform: scale(0); opacity: 0; }
+.timeline-card { opacity: 0; transform: translateY(40px); filter: blur(8px); }
+
+@media (min-width: 768px) {
+  .timeline-item { display: block; }
+  .timeline-item .timeline-node { left: 11px; }
+  .timeline-item .timeline-card { width: 70%; }
+  .timeline-item:nth-child(odd) .timeline-card { margin-left: 6px; margin-right: auto; }
+  .timeline-item:nth-child(even) .timeline-card { margin-left: auto; margin-right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-node, .timeline-card { transition: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
+}

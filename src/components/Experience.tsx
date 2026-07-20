@@ -43,8 +43,8 @@ const Experience = () => {
         ) : (
           <div className="max-w-3xl mx-auto">
             {experiences.map((exp, index) => (
-              <div 
-                key={exp.id} 
+              <div
+                key={exp.id}
                 className={`relative pl-8 pb-12 last:pb-0 group reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
