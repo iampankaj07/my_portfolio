@@ -77,9 +77,9 @@ const Projects = () => {
                     {(project.github || project.demo) && (
                       <div className="mt-6 flex items-center gap-4 pt-4 border-t border-slate-700/50">
                         {project.github && (
-                          <a 
-                            href={project.github} 
-                            target="_blank" 
+                          <a
+                            href={project.github}
+                            target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors text-sm font-medium"
                           >
@@ -87,9 +87,9 @@ const Projects = () => {
                           </a>
                         )}
                         {project.demo && (
-                          <a 
-                            href={project.demo} 
-                            target="_blank" 
+                          <a
+                            href={project.demo}
+                            target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors text-sm font-medium"
                           >
