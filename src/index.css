@@ -159,3 +159,15 @@ body {
   .animated-card { transition: none !important; transform: none !important; }
   .card-light { display: none !important; }
 }
+
+/* Project card specific styles */
+.project-image-mask img { will-change: transform; }
+.project-overlay { background: linear-gradient(180deg, rgba(6,182,212,0.12), rgba(15,23,42,0.6)); opacity: 0; transform: translateY(8px); transition: opacity .48s ease, transform .48s ease; }
+.tech-chip { transform: translateY(8px); opacity: 0; }
+.project-cta { transform: translateY(8px); opacity: 0; }
+
+.project-card .project-overlay { mix-blend-mode: multiply; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-overlay, .tech-chip, .project-cta { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
