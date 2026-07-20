@@ -66,9 +66,8 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
   ];
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-      isScrolled ? 'bg-slate-900/80 backdrop-blur-md shadow-lg text-white py-2' : 'bg-transparent text-white py-4'
-    }`}>
+    <header className={`fixed w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled ? 'bg-slate-900/80 backdrop-blur-md shadow-lg text-white py-2' : 'bg-transparent text-white py-4'
+      }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <a ref={logoRef} href="#home" className="text-2xl font-bold text-primary dark:text-white transition-transform duration-300 transform-gpu">

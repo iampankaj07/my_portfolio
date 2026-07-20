@@ -1,6 +1,7 @@
 import { getSkills } from "../services/skillsServices"; // Replace with your actual service to get skills
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useState, useEffect } from "react";
+import AnimatedCard from "./ui/AnimatedCard";
 
 interface Skill {
   id: string;
@@ -45,11 +46,7 @@ const Skills = () => {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {skills.map((skill, index) => (
-              <div
-                key={skill.id}
-                className={`group relative flex flex-col items-center bg-slate-900 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
-                style={{ transitionDelay: `${index * 50}ms` }}
-              >
+              <AnimatedCard key={skill.id} index={index} className={`flex flex-col items-center p-6 reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>
                 <div className="mb-4 relative">
                   <div className="absolute inset-0 bg-cyan-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500"></div>
                   <img
@@ -60,7 +57,7 @@ const Skills = () => {
                 </div>
                 <span className="text-base font-semibold text-slate-300 group-hover:text-cyan-400 transition-colors">{skill.name}</span>
                 <span className="text-xs text-slate-500 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">{skill.description}</span>
-              </div>
+              </AnimatedCard>
             ))}
           </div>
         )}

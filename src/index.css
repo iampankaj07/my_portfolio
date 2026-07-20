@@ -125,3 +125,37 @@ body {
   opacity: .03;
   pointer-events: none;
 }
+
+/* Animated card styles */
+.animated-card {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  background-clip: padding-box;
+  border-radius: 12px;
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+}
+
+.animated-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+}
+
+.card-light {
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at center, rgba(96,218,255,0.18), rgba(96,218,255,0.06) 35%, rgba(96,218,255,0.02) 60%, transparent 70%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-card { transition: none !important; transform: none !important; }
+  .card-light { display: none !important; }
+}
