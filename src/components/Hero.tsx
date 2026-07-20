@@ -109,58 +109,89 @@
 
 // export default Hero;
 // import { Download, Mail } from 'lucide-react';
-import { FaEnvelope, FaDownload, FaGithub, FaLinkedin } from "react-icons/fa";
-import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useRef } from 'react';
+import { FaEnvelope, FaDownload } from 'react-icons/fa';
+import { useFadeUp, useParallax, useStagger } from '../hooks/animationHooks';
 
 export default function Hero() {
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
+  const containerRef = useRef<HTMLElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const subtitleRef = useRef<HTMLParagraphElement | null>(null);
+  const buttonsRef = useRef<HTMLDivElement | null>(null);
+  const avatarRef = useRef<HTMLDivElement | null>(null);
+
+  useFadeUp(headingRef, { delay: 0.06 });
+  useFadeUp(subtitleRef, { delay: 0.18 });
+  useFadeUp(buttonsRef, { delay: 0.3 });
+  useStagger(containerRef, '.stagger', { duration: 1 });
+  useParallax(avatarRef, 14);
 
   return (
-    < section
-      id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-20 overflow-hidden relative"
-      ref={ref}
-    >
-      {/* Subtle animated background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-glow pointer-events-none"></div>
+    <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-20 overflow-hidden relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      {/* Animated background blobs and soft glow */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <div className="absolute -left-40 -top-20 w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-indigo-500 via-cyan-400 to-teal-300 opacity-20 gradient-glow filter blur-3xl floating"></div>
+        <div className="absolute -right-40 bottom-[-60px] w-[420px] h-[420px] rounded-full bg-gradient-to-br from-pink-500 via-rose-400 to-yellow-300 opacity-10 gradient-glow filter blur-3xl floating" style={{ animationDelay: '2s' }}></div>
+        <div className="noise-overlay absolute inset-0 pointer-events-none"></div>
+      </div>
 
       <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className={`text-5xl md:text-7xl font-bold text-white mb-6 reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '100ms' }}>
+          <h1 ref={headingRef} className="text-5xl md:text-7xl font-bold text-white mb-6 stagger">
             Pankaj Dulal
           </h1>
-          <p className={`text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '200ms' }}>
+          <p ref={subtitleRef} className="text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold stagger">
             Flutter Developer | Mobile App Developer
           </p>
-          <p className={`text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '300ms' }}>
+          <p className="text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed stagger">
             Results-driven Flutter Developer with 5+ years of expertise in
             building scalable, high-performance cross-platform mobile
             applications. Passionate about innovation, continuous learning, and
             delivering exceptional user experiences.
           </p>
-          <div className={`flex flex-col sm:flex-row gap-4 justify-center reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '400ms' }}>
+
+          <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4 justify-center items-center stagger">
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cyan-500 text-white rounded-lg font-semibold hover:bg-cyan-600 transition-all hover:scale-105 shadow-lg shadow-cyan-500/50"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cyan-500 text-white rounded-lg font-semibold hover:bg-cyan-600 transition-transform transform-gpu will-change-transform shadow-lg shadow-cyan-500/50"
+              aria-label="Contact"
             >
-              <FaEnvelope size={20} />
+              <FaEnvelope size={18} />
               Contact Me
             </a>
             <a
               href="/pankaj-dulal-resume.pdf"
               download
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-700 text-white rounded-lg font-semibold hover:bg-slate-600 transition-all hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-700 text-white rounded-lg font-semibold hover:bg-slate-600 transition-transform transform-gpu will-change-transform"
+              aria-label="Download CV"
             >
-              <FaDownload size={20} />
+              <FaDownload size={18} />
               Download CV
             </a>
           </div>
         </div>
+
+        {/* Profile / avatar with parallax + glow */}
+        <div className="mt-12 flex justify-center">
+          <div ref={avatarRef} className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-white/6 shadow-2xl transform-gpu will-change-transform">
+            <div className="absolute inset-0 -z-10 flex items-center justify-center">
+              <div className="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-40 blur-[36px] gradient-glow"></div>
+            </div>
+            <img src="/assets/profile.jpg" alt="Pankaj Dulal" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="mt-8 flex justify-center">
+          <div className="scroll-indicator" aria-hidden>
+            <div className="dot"></div>
+          </div>
+        </div>
       </div>
-    </section >
+    </section>
   );
 }
