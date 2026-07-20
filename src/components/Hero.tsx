@@ -112,6 +112,8 @@
 import { useRef } from 'react';
 import { FaEnvelope, FaDownload } from 'react-icons/fa';
 import { useFadeUp, useParallax, useStagger } from '../hooks/animationHooks';
+import profileHero from '../assets/profile-hero.png';
+import profileFallback from '../assets/profile.jpg';
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -181,7 +183,14 @@ export default function Hero() {
             <div className="absolute inset-0 -z-10 flex items-center justify-center">
               <div className="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-40 blur-[36px] gradient-glow"></div>
             </div>
-            <img src="/assets/profile.jpg" alt="Pankaj Dulal" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            <img
+              src={profileHero}
+              alt="Pankaj Dulal"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+              onError={(e) => { (e.target as HTMLImageElement).src = profileFallback; }}
+            />
           </div>
         </div>
 
