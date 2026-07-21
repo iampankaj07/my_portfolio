@@ -9,6 +9,8 @@ import {
   getDoc,
   query,
   where,
+  orderBy,
+  limit,
   Timestamp
 } from 'firebase/firestore';
 
@@ -242,6 +244,20 @@ export const contactInfoAdminService = {
         throw new Error('Contact info not found');
       }
       return { id: docSnapshot.id, ...docSnapshot.data() };
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  getLatestContact: async () => {
+    try {
+      const q = query(collection(db, 'contacts'), orderBy('updatedAt', 'desc'), limit(1));
+      const querySnapshot = await getDocs(q);
+      if (querySnapshot.empty) {
+        return null;
+      }
+      const docItem = querySnapshot.docs[0];
+      return { id: docItem.id, ...docItem.data() };
     } catch (error: any) {
       throw new Error(error.message);
     }

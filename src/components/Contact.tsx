@@ -1,7 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { FaEnvelope, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
 import { sendEmail } from "../services/emailServices"; // EmailJS service
-import { saveToFirebase } from "../services/contactServices"; // Firebase service
+import { saveToFirebase, getFooterContactInfo } from "../services/contactServices"; // Firebase service
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const Contact = () => {
@@ -12,6 +12,12 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [contactInfo, setContactInfo] = useState({
+    email: "",
+    phone: "",
+    location: "",
+    address: "",
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,6 +40,26 @@ const Contact = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const loadContactInfo = async () => {
+      try {
+        const info = await getFooterContactInfo();
+        if (info) {
+          setContactInfo({
+            email: info.email || "",
+            phone: info.phone || "",
+            location: info.location || "",
+            address: info.address || "",
+          });
+        }
+      } catch (error) {
+        console.error("Failed to load contact info:", error);
+      }
+    };
+
+    loadContactInfo();
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -63,7 +89,7 @@ const Contact = () => {
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Email</h4>
                   <p className="text-slate-400">
-                    contact@yourdomain.com
+                    {contactInfo.email || 'contact@yourdomain.com'}
                   </p>
                 </div>
               </div>
@@ -72,7 +98,7 @@ const Contact = () => {
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Phone</h4>
                   <p className="text-slate-400">
-                    +1 (234) 567-8900
+                    {contactInfo.phone || '+1 (234) 567-8900'}
                   </p>
                 </div>
               </div>
@@ -81,7 +107,7 @@ const Contact = () => {
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Location</h4>
                   <p className="text-slate-400">
-                    San Francisco, CA
+                    {contactInfo.location || 'San Francisco, CA'}
                   </p>
                 </div>
               </div>

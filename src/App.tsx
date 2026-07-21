@@ -159,9 +159,9 @@ function App() {
           }
         />
 
-        {/* Contact Info Routes */}
+        {/* About / Contact Info Routes */}
         <Route
-          path="/admin/contacts"
+          path="/admin/about"
           element={
             <ProtectedRoute>
               <AdminContacts />
@@ -169,7 +169,7 @@ function App() {
           }
         />
         <Route
-          path="/admin/contacts/new"
+          path="/admin/about/new"
           element={
             <ProtectedRoute>
               <ContactForm />
@@ -177,7 +177,7 @@ function App() {
           }
         />
         <Route
-          path="/admin/contacts/:id/edit"
+          path="/admin/about/:id/edit"
           element={
             <ProtectedRoute>
               <ContactForm />

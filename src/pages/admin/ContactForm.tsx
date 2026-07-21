@@ -64,7 +64,7 @@ export default function ContactForm() {
             } else {
                 await contactInfoAdminService.addContact(formData);
             }
-            navigate('/admin/contacts');
+            navigate('/admin/about');
         } catch (err: any) {
             setError(err.message);
         } finally {
@@ -146,16 +146,6 @@ export default function ContactForm() {
                         />
                     </div>
 
-                    <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-2">Address</label>
-                        <textarea
-                            name="address"
-                            value={formData.address}
-                            onChange={handleChange}
-                            rows={4}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
-                        />
-                    </div>
 
                     <div className="flex gap-4 pt-4">
                         <button
@@ -168,7 +158,7 @@ export default function ContactForm() {
                         </button>
                         <button
                             type="button"
-                            onClick={() => navigate('/admin/contacts')}
+                            onClick={() => navigate('/admin/about')}
                             className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
                         >
                             Cancel

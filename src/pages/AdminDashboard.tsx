@@ -42,13 +42,13 @@ export default function AdminDashboard() {
 
     const loadStats = async () => {
         try {
-            const [messages, blogs, projects, skills, experiences, contacts] = await Promise.all([
+            const [messages, blogs, projects, skills, experiences, latestContact] = await Promise.all([
                 contactAdminService.getMessages(),
                 blogAdminService.getBlogs(),
                 projectAdminService.getProjects(),
                 skillsAdminService.getSkills(),
                 experienceAdminService.getExperiences(),
-                contactInfoAdminService.getContacts(),
+                contactInfoAdminService.getLatestContact(),
             ]);
 
             setStats({
@@ -57,7 +57,7 @@ export default function AdminDashboard() {
                 projects: projects.length,
                 skills: skills.length,
                 experiences: experiences.length,
-                contacts: contacts.length,
+                contacts: latestContact ? 1 : 0,
             });
         } catch (error) {
             console.error('Failed to load stats:', error);
@@ -147,6 +147,12 @@ export default function AdminDashboard() {
                             className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
                         >
                             💻 Skills ({stats.skills})
+                        </a>
+                        <a
+                            href="/admin/about"
+                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                        >
+                            ℹ️ About
                         </a>
                         <a
                             href="/admin/experiences"
