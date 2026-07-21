@@ -230,28 +230,28 @@ export default function ProjectForm() {
                     <div className="flex gap-4 pt-4">
                         <button
                             onClick={async () => {
-                                    setBulkLoading(true);
-                                    setError('');
-                                    try {
-                                        const parsed = JSON.parse(bulkJson);
-                                        if (!Array.isArray(parsed)) {
-                                            throw new Error('JSON must be an array of project objects');
-                                        }
-                                        const results = await projectAdminService.bulkAddProjects(parsed);
-                                        const failed = results.filter(r => !r.success);
-                                        const succeeded = results.filter(r => r.success);
-                                        if (failed.length > 0) {
-                                            setError(`${failed.length} items failed to import. First error: ${failed[0].error}`);
-                                        } else {
-                                            setBulkJson('');
-                                            navigate('/admin/projects');
-                                        }
-                                    } catch (err: any) {
-                                        setError(err.message || 'Failed to import projects');
-                                    } finally {
-                                        setBulkLoading(false);
+                                setBulkLoading(true);
+                                setError('');
+                                try {
+                                    const parsed = JSON.parse(bulkJson);
+                                    if (!Array.isArray(parsed)) {
+                                        throw new Error('JSON must be an array of project objects');
                                     }
-                                }}
+                                    const results = await projectAdminService.bulkAddProjects(parsed);
+                                    const failed = results.filter(r => !r.success);
+                                    const succeeded = results.filter(r => r.success);
+                                    if (failed.length > 0) {
+                                        setError(`${failed.length} items failed to import. First error: ${failed[0].error}`);
+                                    } else {
+                                        setBulkJson('');
+                                        navigate('/admin/projects');
+                                    }
+                                } catch (err: any) {
+                                    setError(err.message || 'Failed to import projects');
+                                } finally {
+                                    setBulkLoading(false);
+                                }
+                            }}
                             disabled={bulkLoading}
                             className="px-6 py-2 bg-green-600 hover:bg-green-700 disabled:bg-slate-600 text-white font-semibold rounded-lg transition"
                         >
