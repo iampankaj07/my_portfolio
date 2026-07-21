@@ -1,12 +1,29 @@
 import { db } from "../firebaseConfig";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, updateDoc, serverTimestamp } from "firebase/firestore";
 
-// Store the contact form data in Firebase Firestore
+const CONTACT_COLLECTION = "contactMessages";
+
 export const saveToFirebase = async (formData: any) => {
-  try {
-    await addDoc(collection(db, "contactMessages"), formData);
-    console.log("Form data saved to Firebase");
-  } catch (error) {
-    console.error("Error saving message to Firebase: ", error);
-  }
+  const payload = {
+    ...formData,
+    status: "new",
+    createdAt: serverTimestamp(),
+  };
+
+  const docRef = await addDoc(collection(db, CONTACT_COLLECTION), payload);
+  return { id: docRef.id, ...payload };
+};
+
+export const getContactMessages = async () => {
+  const q = query(collection(db, CONTACT_COLLECTION), orderBy("createdAt", "desc"));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((docItem) => ({ id: docItem.id, ...docItem.data() }));
+};
+
+export const deleteContactMessage = async (id: string) => {
+  await deleteDoc(doc(db, CONTACT_COLLECTION, id));
+};
+
+export const updateContactMessage = async (id: string, patch: Partial<any>) => {
+  await updateDoc(doc(db, CONTACT_COLLECTION, id), patch);
 };

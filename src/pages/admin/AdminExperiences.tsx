@@ -1,0 +1,114 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { experienceAdminService } from '../../services/adminDataService';
+import { FiPlus, FiEdit2, FiTrash2, FiArrowLeft } from 'react-icons/fi';
+
+interface Experience {
+    id: string;
+    title?: string;
+    company?: string;
+    duration?: string;
+    description?: string;
+}
+
+export default function AdminExperiences() {
+    const [experiences, setExperiences] = useState<Experience[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        loadExperiences();
+    }, []);
+
+    const loadExperiences = async () => {
+        try {
+            setLoading(true);
+            const data = await experienceAdminService.getExperiences();
+            setExperiences(data as Experience[]);
+        } catch (err: any) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDelete = async (id: string) => {
+        if (window.confirm('Are you sure you want to delete this experience?')) {
+            try {
+                await experienceAdminService.deleteExperience(id);
+                setExperiences(experiences.filter((e) => e.id !== id));
+            } catch (err: any) {
+                setError(err.message);
+            }
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-slate-900 p-6">
+            <div className="max-w-6xl mx-auto">
+                <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center gap-4">
+                        <button
+                            onClick={() => navigate('/admin/dashboard')}
+                            className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                        >
+                            <FiArrowLeft size={24} />
+                        </button>
+                        <h1 className="text-3xl font-bold text-white">Experiences</h1>
+                    </div>
+                    <button
+                        onClick={() => navigate('/admin/experiences/new')}
+                        className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition"
+                    >
+                        <FiPlus size={20} /> Add Experience
+                    </button>
+                </div>
+
+                {error && (
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                        <p className="text-red-400">{error}</p>
+                    </div>
+                )}
+
+                {loading ? (
+                    <div className="text-center text-slate-400">Loading experiences...</div>
+                ) : experiences.length === 0 ? (
+                    <div className="text-center text-slate-400">No experiences yet. Create one!</div>
+                ) : (
+                    <div className="space-y-4">
+                        {experiences.map((exp) => (
+                            <div
+                                key={exp.id}
+                                className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-slate-600 transition"
+                            >
+                                <div className="flex justify-between items-start">
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-semibold text-white">{exp.title || 'Untitled'}</h3>
+                                        <p className="text-blue-400 font-medium">{exp.company}</p>
+                                        <p className="text-slate-400 text-sm">{exp.duration}</p>
+                                        <p className="text-slate-300 mt-2">{exp.description}</p>
+                                    </div>
+                                    <div className="flex gap-2 ml-4">
+                                        <button
+                                            onClick={() => navigate(`/admin/experiences/${exp.id}/edit`)}
+                                            className="p-2 hover:bg-blue-600/20 rounded-lg text-blue-400 hover:text-blue-300 transition"
+                                        >
+                                            <FiEdit2 size={20} />
+                                        </button>
+                                        <button
+                                            onClick={() => handleDelete(exp.id)}
+                                            className="p-2 hover:bg-red-600/20 rounded-lg text-red-400 hover:text-red-300 transition"
+                                        >
+                                            <FiTrash2 size={20} />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}

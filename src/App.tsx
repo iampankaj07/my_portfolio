@@ -1,18 +1,29 @@
-import { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
-const Testimonials = lazy(() => import('./components/Testimonials'));
 import Skills from './components/Skills';
 import Experience from './components/Experience';
-const Counters = lazy(() => import('./components/Counters'));
 import Education from './components/Education';
 import Blog from './components/Blog';
 import Contact from './components/Contact';
-const Footer = lazy(() => import('./components/Footer'));
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminMessages from './pages/admin/AdminMessages';
+import AdminBlogs from './pages/admin/AdminBlogs';
+import BlogForm from './pages/admin/BlogForm';
+import AdminProjects from './pages/admin/AdminProjects';
+import ProjectForm from './pages/admin/ProjectForm';
+import AdminSkills from './pages/admin/AdminSkills';
+import SkillForm from './pages/admin/SkillForm';
+import AdminExperiences from './pages/admin/AdminExperiences';
+import ExperienceForm from './pages/admin/ExperienceForm';
 
-function App() {
+// Home page component
+function HomePage() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -33,21 +44,146 @@ function App() {
       <Hero />
       <About />
       <Projects />
-      <Suspense fallback={<div className="py-12">Loading...</div>}>
-        <Testimonials />
-      </Suspense>
       <Skills />
       <Experience />
-      <Suspense fallback={<div className="py-12">Loading...</div>}>
-        <Counters />
-      </Suspense>
       <Education />
       <Blog />
       <Contact />
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<HomePage />} />
+
+        {/* Admin Routes */}
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/messages"
+          element={
+            <ProtectedRoute>
+              <AdminMessages />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Blog Routes */}
+        <Route
+          path="/admin/blogs"
+          element={
+            <ProtectedRoute>
+              <AdminBlogs />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/blogs/new"
+          element={
+            <ProtectedRoute>
+              <BlogForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/blogs/:id/edit"
+          element={
+            <ProtectedRoute>
+              <BlogForm />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Project Routes */}
+        <Route
+          path="/admin/projects"
+          element={
+            <ProtectedRoute>
+              <AdminProjects />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/projects/new"
+          element={
+            <ProtectedRoute>
+              <ProjectForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/projects/:id/edit"
+          element={
+            <ProtectedRoute>
+              <ProjectForm />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Skills Routes */}
+        <Route
+          path="/admin/skills"
+          element={
+            <ProtectedRoute>
+              <AdminSkills />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/skills/new"
+          element={
+            <ProtectedRoute>
+              <SkillForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/skills/:id/edit"
+          element={
+            <ProtectedRoute>
+              <SkillForm />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Experiences Routes */}
+        <Route
+          path="/admin/experiences"
+          element={
+            <ProtectedRoute>
+              <AdminExperiences />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/experiences/new"
+          element={
+            <ProtectedRoute>
+              <ExperienceForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/experiences/:id/edit"
+          element={
+            <ProtectedRoute>
+              <ExperienceForm />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

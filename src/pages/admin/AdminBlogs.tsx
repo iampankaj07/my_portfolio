@@ -1,0 +1,115 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { blogAdminService } from '../../services/adminDataService';
+import { FiPlus, FiEdit2, FiTrash2, FiArrowLeft } from 'react-icons/fi';
+
+interface Blog {
+    id: string;
+    title?: string;
+    content?: string;
+    author?: string;
+    createdAt?: any;
+}
+
+export default function AdminBlogs() {
+    const [blogs, setBlogs] = useState<Blog[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        loadBlogs();
+    }, []);
+
+    const loadBlogs = async () => {
+        try {
+            setLoading(true);
+            const data = await blogAdminService.getBlogs();
+            setBlogs(data as Blog[]);
+        } catch (err: any) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDelete = async (id: string) => {
+        if (window.confirm('Are you sure you want to delete this blog?')) {
+            try {
+                await blogAdminService.deleteBlog(id);
+                setBlogs(blogs.filter((b) => b.id !== id));
+            } catch (err: any) {
+                setError(err.message);
+            }
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-slate-900 p-6">
+            <div className="max-w-6xl mx-auto">
+                <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center gap-4">
+                        <button
+                            onClick={() => navigate('/admin/dashboard')}
+                            className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                        >
+                            <FiArrowLeft size={24} />
+                        </button>
+                        <h1 className="text-3xl font-bold text-white">Blogs</h1>
+                    </div>
+                    <button
+                        onClick={() => navigate('/admin/blogs/new')}
+                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition"
+                    >
+                        <FiPlus size={20} /> Add Blog
+                    </button>
+                </div>
+
+                {error && (
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                        <p className="text-red-400">{error}</p>
+                    </div>
+                )}
+
+                {loading ? (
+                    <div className="text-center text-slate-400">Loading blogs...</div>
+                ) : blogs.length === 0 ? (
+                    <div className="text-center text-slate-400">No blogs yet. Create one!</div>
+                ) : (
+                    <div className="grid grid-cols-1 gap-4">
+                        {blogs.map((blog) => (
+                            <div
+                                key={blog.id}
+                                className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-slate-600 transition"
+                            >
+                                <div className="flex justify-between items-start">
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-semibold text-white">{blog.title || 'Untitled'}</h3>
+                                        <p className="text-slate-400 text-sm">
+                                            By {blog.author || 'Unknown'} • {blog.createdAt && new Date(blog.createdAt.toDate?.() || blog.createdAt).toLocaleDateString()}
+                                        </p>
+                                        <p className="text-slate-300 mt-2 line-clamp-2">{blog.content || 'No content'}</p>
+                                    </div>
+                                    <div className="flex gap-2 ml-4">
+                                        <button
+                                            onClick={() => navigate(`/admin/blogs/${blog.id}/edit`)}
+                                            className="p-2 hover:bg-blue-600/20 rounded-lg text-blue-400 hover:text-blue-300 transition"
+                                        >
+                                            <FiEdit2 size={20} />
+                                        </button>
+                                        <button
+                                            onClick={() => handleDelete(blog.id)}
+                                            className="p-2 hover:bg-red-600/20 rounded-lg text-red-400 hover:text-red-300 transition"
+                                        >
+                                            <FiTrash2 size={20} />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}

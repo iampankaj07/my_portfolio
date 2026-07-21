@@ -17,22 +17,19 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
     setSuccessMessage("");
-    // animate button ripple
     const btn = buttonRef.current;
     if (btn && !prefersReduce()) {
       btn.classList.add('ripple-active');
     }
 
     try {
-      // Send email via EmailJS
-      await sendEmail(formData);
-
-      // Save to Firebase Firestore
       await saveToFirebase(formData);
-
+      await sendEmail(formData);
       setSuccessMessage("Message sent successfully!");
+      setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      setSuccessMessage("There was an error sending the message.");
+      console.error(error);
+      setSuccessMessage("Message saved, but email could not be sent.");
     } finally {
       setLoading(false);
     }
