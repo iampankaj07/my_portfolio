@@ -104,14 +104,6 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
             >
               {isDark ? <FaSun size={20} /> : <FaMoon size={20} />}
             </button>
-            <button
-              onClick={() => { window.location.hash = '#admin'; }}
-              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-              aria-label="Open admin panel"
-              title="Admin"
-            >
-              Admin
-            </button>
           </div>
 
           <div className="md:hidden flex items-center">

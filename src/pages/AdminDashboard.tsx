@@ -8,6 +8,7 @@ import {
     projectAdminService,
     skillsAdminService,
     experienceAdminService,
+    contactInfoAdminService,
 } from '../services/adminDataService';
 import { FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 
@@ -21,6 +22,7 @@ export default function AdminDashboard() {
         projects: 0,
         skills: 0,
         experiences: 0,
+        contacts: 0,
     });
     const navigate = useNavigate();
 
@@ -40,12 +42,13 @@ export default function AdminDashboard() {
 
     const loadStats = async () => {
         try {
-            const [messages, blogs, projects, skills, experiences] = await Promise.all([
+            const [messages, blogs, projects, skills, experiences, contacts] = await Promise.all([
                 contactAdminService.getMessages(),
                 blogAdminService.getBlogs(),
                 projectAdminService.getProjects(),
                 skillsAdminService.getSkills(),
                 experienceAdminService.getExperiences(),
+                contactInfoAdminService.getContacts(),
             ]);
 
             setStats({
@@ -54,6 +57,7 @@ export default function AdminDashboard() {
                 projects: projects.length,
                 skills: skills.length,
                 experiences: experiences.length,
+                contacts: contacts.length,
             });
         } catch (error) {
             console.error('Failed to load stats:', error);

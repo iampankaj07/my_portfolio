@@ -21,6 +21,8 @@ import AdminSkills from './pages/admin/AdminSkills';
 import SkillForm from './pages/admin/SkillForm';
 import AdminExperiences from './pages/admin/AdminExperiences';
 import ExperienceForm from './pages/admin/ExperienceForm';
+import AdminContacts from './pages/admin/AdminContacts';
+import ContactForm from './pages/admin/ContactForm';
 
 // Home page component
 function HomePage() {
@@ -153,6 +155,32 @@ function App() {
           element={
             <ProtectedRoute>
               <SkillForm />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Contact Info Routes */}
+        <Route
+          path="/admin/contacts"
+          element={
+            <ProtectedRoute>
+              <AdminContacts />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/contacts/new"
+          element={
+            <ProtectedRoute>
+              <ContactForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/contacts/:id/edit"
+          element={
+            <ProtectedRoute>
+              <ContactForm />
             </ProtectedRoute>
           }
         />

@@ -6,6 +6,7 @@ import {
   updateDoc, 
   deleteDoc, 
   doc,
+  getDoc,
   query,
   where,
   Timestamp
@@ -15,7 +16,7 @@ import {
 export const blogAdminService = {
   getBlogs: async () => {
     try {
-      const querySnapshot = await getDocs(collection(db, 'blogs'));
+      const querySnapshot = await getDocs(collection(db, 'blog'));
       return querySnapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -201,7 +202,7 @@ export const experienceAdminService = {
 export const contactAdminService = {
   getMessages: async () => {
     try {
-      const querySnapshot = await getDocs(collection(db, 'messages'));
+      const querySnapshot = await getDocs(collection(db, 'contactMessages'));
       return querySnapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -213,7 +214,66 @@ export const contactAdminService = {
 
   deleteMessage: async (id: string) => {
     try {
-      await deleteDoc(doc(db, 'messages', id));
+      await deleteDoc(doc(db, 'contactMessages', id));
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+};
+
+// Footer Contact Information Management
+export const contactInfoAdminService = {
+  getContacts: async () => {
+    try {
+      const querySnapshot = await getDocs(collection(db, 'contacts'));
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  getContact: async (id: string) => {
+    try {
+      const docSnapshot = await getDoc(doc(db, 'contacts', id));
+      if (!docSnapshot.exists()) {
+        throw new Error('Contact info not found');
+      }
+      return { id: docSnapshot.id, ...docSnapshot.data() };
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  addContact: async (contactData: any) => {
+    try {
+      const docRef = await addDoc(collection(db, 'contacts'), {
+        ...contactData,
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      return docRef.id;
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  updateContact: async (id: string, contactData: any) => {
+    try {
+      await updateDoc(doc(db, 'contacts', id), {
+        ...contactData,
+        updatedAt: Timestamp.now(),
+      });
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  deleteContact: async (id: string) => {
+    try {
+      await deleteDoc(doc(db, 'contacts', id));
     } catch (error: any) {
       throw new Error(error.message);
     }
