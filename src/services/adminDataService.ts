@@ -7,8 +7,8 @@ import {
   deleteDoc, 
   doc,
   getDoc,
+  setDoc,
   query,
-  where,
   orderBy,
   limit,
   Timestamp
@@ -63,7 +63,7 @@ export const blogAdminService = {
 
 // Project Management
 export const projectAdminService = {
-  getProjects: async () => {
+  getProjects: async (): Promise<any[]> => {
     try {
       const querySnapshot = await getDocs(collection(db, 'projects'));
       return querySnapshot.docs.map(doc => ({
@@ -86,6 +86,33 @@ export const projectAdminService = {
     } catch (error: any) {
       throw new Error(error.message);
     }
+  },
+
+  // Bulk add projects: returns per-item result instead of failing all on first error
+  bulkAddProjects: async (projects: any[]): Promise<Array<{ success: boolean; id?: string; error?: string }>> => {
+    const results: Array<{ success: boolean; id?: string; error?: string }> = [];
+    for (const p of projects) {
+      try {
+        if (p.id) {
+          await setDoc(doc(db, 'projects', p.id), {
+            ...p,
+            createdAt: Timestamp.now(),
+            updatedAt: Timestamp.now(),
+          });
+          results.push({ success: true, id: p.id });
+        } else {
+          const docRef = await addDoc(collection(db, 'projects'), {
+            ...p,
+            createdAt: Timestamp.now(),
+            updatedAt: Timestamp.now(),
+          });
+          results.push({ success: true, id: docRef.id });
+        }
+      } catch (error: any) {
+        results.push({ success: false, error: error?.message || String(error) });
+      }
+    }
+    return results;
   },
 
   updateProject: async (id: string, projectData: any) => {
@@ -237,7 +264,7 @@ export const contactInfoAdminService = {
     }
   },
 
-  getContact: async (id: string) => {
+  getContact: async (id: string): Promise<any> => {
     try {
       const docSnapshot = await getDoc(doc(db, 'contacts', id));
       if (!docSnapshot.exists()) {

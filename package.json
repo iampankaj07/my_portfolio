@@ -10,7 +10,8 @@
     "deploy": "gh-pages -d dist",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed:projects": "npx ts-node ./src/scripts/seedProjects.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

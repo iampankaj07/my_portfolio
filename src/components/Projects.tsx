@@ -1,8 +1,6 @@
 import { getProjects } from "../services/projectService";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useEffect, useState } from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import AnimatedCard from "./ui/AnimatedCard";
 import ProjectCard from "./ui/ProjectCard";
 
 interface Project {

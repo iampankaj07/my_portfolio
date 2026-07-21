@@ -17,6 +17,8 @@ export default function ProjectForm() {
     const [loading, setLoading] = useState(!!id);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
+    const [bulkJson, setBulkJson] = useState('');
+    const [bulkLoading, setBulkLoading] = useState(false);
 
     useEffect(() => {
         if (id) {
@@ -26,16 +28,17 @@ export default function ProjectForm() {
 
     const loadProject = async () => {
         try {
-            const projects = await projectAdminService.getProjects();
-            const project = projects.find((p: any) => p.id === id);
+            const projects: any = await projectAdminService.getProjects();
+            const project: any = projects.find((p: any) => p.id === id);
             if (project) {
+                const p: any = project;
                 setFormData({
-                    title: project.title || '',
-                    description: project.description || '',
-                    technology: project.technology || '',
-                    image: project.image || '',
-                    link: project.link || '',
-                    github: project.github || '',
+                    title: p.title || '',
+                    description: p.description || '',
+                    technology: p.technology || '',
+                    image: p.image || '',
+                    link: p.link || '',
+                    github: p.github || '',
                 });
             }
         } catch (err: any) {
@@ -212,6 +215,50 @@ export default function ProjectForm() {
                         </div>
                     </div>
                 </form>
+
+                {/* Bulk JSON uploader */}
+                <div className="mt-8 bg-slate-800 rounded-lg p-6 border border-slate-700">
+                    <h2 className="text-xl font-semibold text-white mb-4">Bulk add projects (JSON)</h2>
+                    <p className="text-sm text-slate-400 mb-2">Paste an array of project objects (same shape as your projects list) and click import.</p>
+                    <textarea
+                        value={bulkJson}
+                        onChange={(e) => setBulkJson(e.target.value)}
+                        rows={8}
+                        className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                        placeholder='[ { "id": "13", "title": "New Project", "description": "...", "image": "...", "technologies": ["..."], "github": "", "demo": "" } ]'
+                    />
+                    <div className="flex gap-4 pt-4">
+                        <button
+                            onClick={async () => {
+                                    setBulkLoading(true);
+                                    setError('');
+                                    try {
+                                        const parsed = JSON.parse(bulkJson);
+                                        if (!Array.isArray(parsed)) {
+                                            throw new Error('JSON must be an array of project objects');
+                                        }
+                                        const results = await projectAdminService.bulkAddProjects(parsed);
+                                        const failed = results.filter(r => !r.success);
+                                        const succeeded = results.filter(r => r.success);
+                                        if (failed.length > 0) {
+                                            setError(`${failed.length} items failed to import. First error: ${failed[0].error}`);
+                                        } else {
+                                            setBulkJson('');
+                                            navigate('/admin/projects');
+                                        }
+                                    } catch (err: any) {
+                                        setError(err.message || 'Failed to import projects');
+                                    } finally {
+                                        setBulkLoading(false);
+                                    }
+                                }}
+                            disabled={bulkLoading}
+                            className="px-6 py-2 bg-green-600 hover:bg-green-700 disabled:bg-slate-600 text-white font-semibold rounded-lg transition"
+                        >
+                            {bulkLoading ? 'Importing...' : 'Import JSON'}
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     );

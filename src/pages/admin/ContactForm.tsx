@@ -9,6 +9,8 @@ interface ContactFormData {
     phone: string;
     location: string;
     address: string;
+    description?: string;
+    description2?: string;
 }
 
 export default function ContactForm() {
@@ -20,6 +22,8 @@ export default function ContactForm() {
         phone: '',
         location: '',
         address: '',
+        description: '',
+        description2: '',
     });
     const [loading, setLoading] = useState(!!id);
     const [saving, setSaving] = useState(false);
@@ -33,13 +37,15 @@ export default function ContactForm() {
 
     const loadContact = async () => {
         try {
-            const contact = await contactInfoAdminService.getContact(id as string);
+            const contact: any = await contactInfoAdminService.getContact(id as string);
             setFormData({
                 name: contact.name || '',
                 email: contact.email || '',
                 phone: contact.phone || '',
                 location: contact.location || '',
                 address: contact.address || '',
+                description: contact.description || '',
+                description2: contact.description2 || '',
             });
         } catch (err: any) {
             setError(err.message);
@@ -142,6 +148,28 @@ export default function ContactForm() {
                             name="location"
                             value={formData.location}
                             onChange={handleChange}
+                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">About Short Description</label>
+                        <textarea
+                            name="description"
+                            value={formData.description}
+                            onChange={handleChange}
+                            rows={3}
+                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">About Secondary Description</label>
+                        <textarea
+                            name="description2"
+                            value={formData.description2}
+                            onChange={handleChange}
+                            rows={3}
                             className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                         />
                     </div>
