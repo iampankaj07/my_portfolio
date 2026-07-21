@@ -109,13 +109,15 @@
 
 // export default Hero;
 // import { Download, Mail } from 'lucide-react';
-import { useRef } from 'react';
-import { FaEnvelope, FaDownload } from 'react-icons/fa';
+import { useRef, useEffect, useState } from 'react';
+import { FaEnvelope, FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useFadeUp, useParallax, useStagger } from '../hooks/animationHooks';
 import profileHero from '../assets/profile-hero.png';
 import profileFallback from '../assets/profile.jpg';
+import { getAbout, AboutInfo } from '../services/aboutService';
 
 export default function Hero() {
+  const [about, setAbout] = useState<AboutInfo | null>(null);
   const containerRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const subtitleRef = useRef<HTMLParagraphElement | null>(null);
@@ -127,6 +129,18 @@ export default function Hero() {
   useFadeUp(buttonsRef, { delay: 0.3 });
   useStagger(containerRef, '.stagger', { duration: 1 });
   useParallax(avatarRef, 14);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await getAbout();
+        setAbout(data);
+      } catch (e) {
+        console.error('Failed to load about:', e);
+      }
+    };
+    load();
+  }, []);
 
   return (
     <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-20 overflow-hidden relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
@@ -140,16 +154,13 @@ export default function Hero() {
       <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <h1 ref={headingRef} className="text-5xl md:text-7xl font-bold text-white mb-6 stagger">
-            Pankaj Dulal
+            {about?.name || 'Pankaj Dulal'}
           </h1>
           <p ref={subtitleRef} className="text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold stagger">
-            Flutter Developer | Mobile App Developer
+            {about?.role || 'Flutter Developer | Mobile App Developer'}
           </p>
-          <p className="text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto leading-relaxed stagger">
-            Results-driven Flutter Developer with 5+ years of expertise in
-            building scalable, high-performance cross-platform mobile
-            applications. Passionate about innovation, continuous learning, and
-            delivering exceptional user experiences.
+          <p className="text-base md:text-lg text-slate-400 mb-12 max-w-3xl mx-auto italic stagger">
+            {about?.herodesc}
           </p>
 
           <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4 justify-center items-center stagger">
@@ -175,6 +186,41 @@ export default function Hero() {
               Download CV
             </a>
           </div>
+          {/* Social links */}
+          <div className="mt-6 flex justify-center space-x-4">
+            {/* Github */}
+            {about?.github ? (
+              <a href={about.github} target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaGithub size={20} className="text-white" />
+              </a>
+            ) : (
+              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaGithub size={20} className="text-white" />
+              </span>
+            )}
+
+            {/* LinkedIn */}
+            {about?.linkedin ? (
+              <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaLinkedin size={20} className="text-white" />
+              </a>
+            ) : (
+              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaLinkedin size={20} className="text-white" />
+              </span>
+            )}
+
+            {/* Email */}
+            {about?.email ? (
+              <a href={`mailto:${about.email}`} className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaEnvelope size={20} className="text-white" />
+              </a>
+            ) : (
+              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaEnvelope size={20} className="text-white" />
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Profile / avatar with parallax + glow */}
@@ -184,8 +230,8 @@ export default function Hero() {
               <div className="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-40 blur-[36px] gradient-glow"></div>
             </div>
             <img
-              src={profileHero}
-              alt="Pankaj Dulal"
+              src={about?.profileImage || profileHero}
+              alt={about?.name || 'Profile'}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"

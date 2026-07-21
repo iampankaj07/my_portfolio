@@ -73,9 +73,28 @@
 // };
 
 // export default About;
-import { FaCode, FaUsers, FaBolt, FaBullseye } from 'react-icons/fa';
-// import { FaCode, FaMobileAlt, FaRocket } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { FaCode, FaUsers, FaBolt, FaBullseye, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { getAbout, AboutInfo } from '../services/aboutService';
+
 export default function About() {
+  const [about, setAbout] = useState<AboutInfo | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetch = async () => {
+      try {
+        const data = await getAbout();
+        setAbout(data);
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetch();
+  }, []);
+
   const highlights = [
     {
       icon: <FaCode className="w-6 h-6" />,
@@ -96,7 +115,7 @@ export default function About() {
         'Collaborated effectively with cross-functional teams including product managers, designers, and backend engineers.',
     },
     {
-      icon: <FaBullseye className="w-6 h-6" />,
+      icon: <FaUsers className="w-6 h-6" />,
       title: 'Agile Methodology',
       description:
         'Operated within Agile frameworks, actively participating in sprint planning, daily stand-ups, and retrospectives.',
@@ -107,18 +126,44 @@ export default function About() {
     <section id="about" className="py-20 bg-slate-800">
       <div className="container mx-auto px-6">
         <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-16">
-          About Me
+          {about ? `About — ${about.name || ''}` : 'About Me'}
         </h2>
         <div className="max-w-4xl mx-auto">
           <p className="text-lg text-slate-300 mb-12 leading-relaxed">
-            With over 5 years of experience in mobile development, I specialize
-            in creating robust, scalable cross-platform applications using
-            Flutter and Dart. My expertise spans mobile architecture, state
-            management (Bloc/Provider), and RESTful API integration. I'm
-            passionate about delivering high-quality solutions that not only
-            meet technical requirements but also provide exceptional user
-            experiences.
+            {about?.description || ''}
           </p>
+
+          <div className="flex items-center justify-center gap-4 mb-8">
+            {about?.github ? (
+              <a href={about.github} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaGithub className="text-white" />
+              </a>
+            ) : (
+              <span className="p-2 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaGithub className="text-white" />
+              </span>
+            )}
+
+            {about?.linkedin ? (
+              <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaLinkedin className="text-white" />
+              </a>
+            ) : (
+              <span className="p-2 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaLinkedin className="text-white" />
+              </span>
+            )}
+
+            {about?.email ? (
+              <a href={`mailto:${about.email}`} className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition">
+                <FaEnvelope className="text-white" />
+              </a>
+            ) : (
+              <span className="p-2 rounded-full bg-white/5 opacity-40 pointer-events-none">
+                <FaEnvelope className="text-white" />
+              </span>
+            )}
+          </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {highlights.map((highlight, index) => (
