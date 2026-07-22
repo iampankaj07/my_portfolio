@@ -24,6 +24,7 @@ import AdminContacts from './pages/admin/AdminContacts';
 import ContactForm from './pages/admin/ContactForm';
 import PageTransition from './components/ui/PageTransition';
 import BlogPage from './pages/BlogPage';
+import BlogDetailPage from './pages/BlogDetailPage';
 
 // Home page component
 function HomePage() {
@@ -62,6 +63,7 @@ function App() {
         {/* Public Routes */}
         <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
         <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
+        <Route path="/blog/:id" element={<PageTransition><BlogDetailPage /></PageTransition>} />
 
         {/* Admin Routes */}
         <Route path="/admin" element={<PageTransition><AdminLogin /></PageTransition>} />
