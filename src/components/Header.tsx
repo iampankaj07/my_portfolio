@@ -21,7 +21,7 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
     const updateHeader = () => {
       const should = window.scrollY > 20;
       if (should) {
-        if (!tween) tween = gsap.to(headerRef.current, { paddingTop: 8, paddingBottom: 8, backdropFilter: 'blur(10px)', backgroundColor: 'rgba(15,23,42,0.84)', boxShadow: '0 6px 24px rgba(2,6,23,0.6)', duration: 0.36, ease: 'power3.out' });
+        if (!tween) tween = gsap.to(headerRef.current, { paddingTop: 8, paddingBottom: 8, backdropFilter: 'blur(10px)', backgroundColor: 'rgba(12,10,9,0.88)', boxShadow: '0 6px 24px rgba(12,10,9,0.6)', duration: 0.36, ease: 'power3.out' });
       } else {
         if (tween) { tween.kill(); tween = null; }
         gsap.to(headerRef.current, { paddingTop: 16, paddingBottom: 16, backdropFilter: 'blur(0px)', backgroundColor: 'transparent', boxShadow: 'none', duration: 0.36, ease: 'power3.out' });
@@ -84,7 +84,7 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
   };
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled ? 'bg-slate-900/80 backdrop-blur-md shadow-lg text-white py-2' : 'bg-transparent text-white py-4'
+    <header className={`fixed w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled ? 'bg-stone-950/85 backdrop-blur-md shadow-lg text-white py-2' : 'bg-transparent text-white py-4'
       }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
@@ -105,11 +105,11 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
                   gsap.to(target, { x: x * 8, y: y * 6, duration: 0.4, ease: 'power3.out' });
                 }}
                 onMouseLeave={(e) => gsap.to(e.currentTarget as HTMLElement, { x: 0, y: 0, duration: 0.6, ease: 'power3.out' })}
-                className={`relative text-slate-300 transition-colors group will-change-transform ${active === item.label ? 'text-cyan-400' : 'hover:text-cyan-400'}`}
+                className={`relative text-stone-300 transition-colors group will-change-transform ${active === item.label ? 'text-orange-400' : 'hover:text-orange-400'}`}
                 onClick={(ev) => handleLinkClick(ev, item)}
               >
                 {item.label}
-                <span className={`absolute -bottom-1 left-0 h-0.5 bg-cyan-400 transition-all duration-300 ease-out ${active === item.label ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-orange-400 transition-all duration-300 ease-out ${active === item.label ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
               </a>
             ))}
           </div>
@@ -127,7 +127,7 @@ const Header = ({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-white dark:bg-gray-900 shadow-lg z-60">
+          <div className="md:hidden absolute top-16 left-0 right-0 bg-stone-900 shadow-lg z-60">
             <div className="px-4 py-2 space-y-2">
               {navItems.map((item) => (
                 <a

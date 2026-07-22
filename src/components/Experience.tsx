@@ -33,12 +33,12 @@ const Experience = () => {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
 
   return (
-    <section id="experience" className="py-20 bg-slate-900 text-white border-t border-slate-800" ref={ref}>
+    <section id="experience" className="py-20 bg-stone-950 text-white border-t border-stone-850" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className={`text-4xl md:text-4xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Professional Journey</h2>
         {loading ? (
           <div className="flex justify-center items-center h-32">
-            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
+            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-orange-500"></div>
           </div>
         ) : (
           <div className="max-w-3xl mx-auto">
@@ -49,20 +49,20 @@ const Experience = () => {
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {index !== experiences.length - 1 && (
-                  <div className="absolute left-[11px] top-0 h-full w-0.5 bg-cyan-500/30 group-hover:bg-cyan-500 transition-colors"></div>
+                  <div className="absolute left-[11px] top-0 h-full w-0.5 bg-orange-500/20 group-hover:bg-orange-500 transition-colors"></div>
                 )}
-                <div className="absolute left-0 top-0 w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-300 z-10">
+                <div className="absolute left-0 top-0 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(249,115,22,0.4)] transition-all duration-300 z-10">
                   <FaBriefcase size={12} className="text-white" />
                 </div>
-                <div className="bg-slate-800 border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] p-6 rounded-xl ml-6">
+                <div className="bg-stone-800/40 border border-stone-700 hover:border-orange-500/60 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(249,115,22,0.06)] p-6 rounded-xl ml-6">
                   <div className="flex flex-wrap justify-between items-center mb-3">
-                    <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">{exp.position}</h3>
-                    <span className="text-cyan-400 text-sm font-semibold px-3 py-1 bg-cyan-500/10 rounded-full border border-cyan-500/20">
+                    <h3 className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">{exp.position}</h3>
+                    <span className="text-orange-400 text-sm font-semibold px-3 py-1 bg-orange-500/10 rounded-full border border-orange-500/20">
                       {exp.period}
                     </span>
                   </div>
-                  <h4 className="text-lg text-slate-300 font-medium mb-4">{exp.company}</h4>
-                  <p className="text-slate-400 leading-relaxed">{exp.description}</p>
+                  <h4 className="text-lg text-stone-300 font-medium mb-4">{exp.company}</h4>
+                  <p className="text-stone-400 leading-relaxed">{exp.description}</p>
                 </div>
               </div>
             ))}

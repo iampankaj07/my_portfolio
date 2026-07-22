@@ -45,13 +45,13 @@ export default function AdminBlogs() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 p-6">
+        <div className="min-h-screen bg-stone-950 p-6">
             <div className="max-w-6xl mx-auto">
                 <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => navigate('/admin/dashboard')}
-                            className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                            className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
                         >
                             <FiArrowLeft size={24} />
                         </button>
@@ -59,7 +59,7 @@ export default function AdminBlogs() {
                     </div>
                     <button
                         onClick={() => navigate('/admin/blogs/new')}
-                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition"
+                        className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition"
                     >
                         <FiPlus size={20} /> Add Blog
                     </button>
@@ -72,28 +72,28 @@ export default function AdminBlogs() {
                 )}
 
                 {loading ? (
-                    <div className="text-center text-slate-400">Loading blogs...</div>
+                    <div className="text-center text-stone-400">Loading blogs...</div>
                 ) : blogs.length === 0 ? (
-                    <div className="text-center text-slate-400">No blogs yet. Create one!</div>
+                    <div className="text-center text-stone-400">No blogs yet. Create one!</div>
                 ) : (
                     <div className="grid grid-cols-1 gap-4">
                         {blogs.map((blog) => (
                             <div
                                 key={blog.id}
-                                className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-slate-600 transition"
+                                className="bg-stone-900 rounded-lg p-6 border border-stone-800 hover:border-stone-700 transition"
                             >
                                 <div className="flex justify-between items-start">
                                     <div className="flex-1">
                                         <h3 className="text-xl font-semibold text-white">{blog.title || 'Untitled'}</h3>
-                                        <p className="text-slate-400 text-sm">
+                                        <p className="text-stone-400 text-sm">
                                             By {blog.author || 'Unknown'} • {blog.createdAt && new Date(blog.createdAt.toDate?.() || blog.createdAt).toLocaleDateString()}
                                         </p>
-                                        <p className="text-slate-300 mt-2 line-clamp-2">{blog.content || 'No content'}</p>
+                                        <p className="text-stone-300 mt-2 line-clamp-2">{blog.content || 'No content'}</p>
                                     </div>
                                     <div className="flex gap-2 ml-4">
                                         <button
                                             onClick={() => navigate(`/admin/blogs/${blog.id}/edit`)}
-                                            className="p-2 hover:bg-blue-600/20 rounded-lg text-blue-400 hover:text-blue-300 transition"
+                                            className="p-2 hover:bg-orange-600/20 rounded-lg text-orange-400 hover:text-orange-300 transition"
                                         >
                                             <FiEdit2 size={20} />
                                         </button>

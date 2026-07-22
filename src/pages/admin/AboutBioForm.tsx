@@ -83,19 +83,19 @@ export const AboutBioForm: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-                <div className="text-slate-400">Loading bio details...</div>
+            <div className="min-h-screen bg-stone-950 flex items-center justify-center">
+                <div className="text-stone-400">Loading bio details...</div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-900 p-6">
+        <div className="min-h-screen bg-stone-950 p-6">
             <div className="max-w-4xl mx-auto">
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/about')}
-                        className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -110,21 +110,21 @@ export const AboutBioForm: React.FC = () => {
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6 bg-slate-800 rounded-lg p-6 border border-slate-700">
+                <form onSubmit={handleSubmit} className="space-y-6 bg-stone-900 rounded-lg p-6 border border-stone-800">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">Name</label>
+                            <label className="block text-sm font-medium text-stone-300 mb-2">Name</label>
                             <input
                                 type="text"
                                 name="name"
                                 required
                                 value={formData.name}
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                                className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">Role / Headline</label>
+                            <label className="block text-sm font-medium text-stone-300 mb-2">Role / Headline</label>
                             <input
                                 type="text"
                                 name="role"
@@ -132,78 +132,78 @@ export const AboutBioForm: React.FC = () => {
                                 placeholder="e.g. Software Engineer"
                                 value={formData.role}
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                                className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-2">Profile Image URL</label>
+                        <label className="block text-sm font-medium text-stone-300 mb-2">Profile Image URL</label>
                         <input
                             type="text"
                             name="profileImage"
                             value={formData.profileImage}
                             onChange={handleChange}
                             placeholder="https://..."
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                            className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-2">Hero Description (brief subtitle)</label>
+                        <label className="block text-sm font-medium text-stone-300 mb-2">Hero Description (brief subtitle)</label>
                         <textarea
                             name="herodesc"
                             value={formData.herodesc}
                             onChange={handleChange}
                             rows={2}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                            className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-2">Detailed About Description</label>
+                        <label className="block text-sm font-medium text-stone-300 mb-2">Detailed About Description</label>
                         <textarea
                             name="description"
                             required
                             value={formData.description}
                             onChange={handleChange}
                             rows={5}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                            className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                         />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">GitHub URL</label>
+                            <label className="block text-sm font-medium text-stone-300 mb-2">GitHub URL</label>
                             <input
                                 type="text"
                                 name="github"
                                 value={formData.github}
                                 onChange={handleChange}
                                 placeholder="https://github.com/..."
-                                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                                className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">LinkedIn URL</label>
+                            <label className="block text-sm font-medium text-stone-300 mb-2">LinkedIn URL</label>
                             <input
                                 type="text"
                                 name="linkedin"
                                 value={formData.linkedin}
                                 onChange={handleChange}
                                 placeholder="https://linkedin.com/in/..."
-                                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                                className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                            <label className="block text-sm font-medium text-stone-300 mb-2">Email Address</label>
                             <input
                                 type="email"
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
                                 placeholder="name@example.com"
-                                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+                                className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                             />
                         </div>
                     </div>
@@ -212,7 +212,7 @@ export const AboutBioForm: React.FC = () => {
                         <button
                             type="submit"
                             disabled={saving}
-                            className="flex items-center gap-2 px-6 py-3 bg-cyan-600 hover:bg-cyan-700 disabled:bg-slate-600 text-white font-semibold rounded-lg transition"
+                            className="flex items-center gap-2 px-6 py-3 bg-cyan-600 hover:bg-cyan-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
                         >
                             <FiSave size={20} />
                             {saving ? 'Saving...' : 'Save Bio'}
@@ -220,7 +220,7 @@ export const AboutBioForm: React.FC = () => {
                         <button
                             type="button"
                             onClick={() => navigate('/admin/about')}
-                            className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
+                            className="px-6 py-3 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
                         >
                             Cancel
                         </button>

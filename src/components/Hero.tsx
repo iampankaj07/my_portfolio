@@ -143,11 +143,11 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden relative bg-gradient-to-br from-stone-950 via-stone-900 to-stone-950">
       {/* Animated background blobs and soft glow */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute -left-20 top-20 w-[450px] h-[450px] rounded-full bg-cyan-600/10 blur-3xl floating"></div>
-        <div className="absolute -right-20 bottom-10 w-[400px] h-[400px] rounded-full bg-indigo-600/10 blur-3xl floating" style={{ animationDelay: '2.5s' }}></div>
+        <div className="absolute -left-20 top-20 w-[450px] h-[450px] rounded-full bg-orange-600/8 blur-3xl floating"></div>
+        <div className="absolute -right-20 bottom-10 w-[400px] h-[400px] rounded-full bg-violet-600/8 blur-3xl floating" style={{ animationDelay: '2.5s' }}></div>
         <div className="noise-overlay absolute inset-0 pointer-events-none"></div>
       </div>
 
@@ -156,18 +156,18 @@ export default function Hero() {
           {/* Left Column: Bio Details */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
             <div className="space-y-3">
-              <span className="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block stagger">
+              <span className="text-orange-400 font-bold uppercase tracking-[0.2em] text-sm block stagger">
                 Welcome to my portfolio
               </span>
               <h1 ref={headingRef} className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight stagger">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">{about?.name || 'Pankaj Dulal'}</span>
+                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-violet-400">{about?.name || 'Pankaj Dulal'}</span>
               </h1>
-              <p ref={subtitleRef} className="text-xl sm:text-2xl font-bold text-slate-300 stagger">
+              <p ref={subtitleRef} className="text-xl sm:text-2xl font-bold text-stone-300 stagger">
                 {about?.role || 'Flutter Developer | Mobile App Developer'}
               </p>
             </div>
             
-            <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 stagger">
+            <p className="text-stone-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 stagger">
               {about?.herodesc || 'Building high-performance web systems and mobile applications with modern stacks and premium micro-animations.'}
             </p>
 
@@ -178,7 +178,7 @@ export default function Hero() {
                   e.preventDefault();
                   document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/25 transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl font-bold hover:shadow-lg hover:shadow-orange-500/25 transition-all active:scale-95 cursor-pointer"
                 aria-label="Contact"
               >
                 <FaEnvelope size={16} />
@@ -187,7 +187,7 @@ export default function Hero() {
               <a
                 href="/pankaj-dulal-resume.pdf"
                 download
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-stone-800 hover:bg-stone-700 border border-stone-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
                 aria-label="Download CV"
               >
                 <FaDownload size={15} />
@@ -198,17 +198,17 @@ export default function Hero() {
             {/* Social links */}
             <div className="flex justify-center lg:justify-start items-center gap-3.5 pt-4 stagger">
               {about?.github && (
-                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaGithub size={18} />
                 </a>
               )}
               {about?.linkedin && (
-                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaLinkedin size={18} />
                 </a>
               )}
               {about?.email && (
-                <a href={`mailto:${about.email}`} className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={`mailto:${about.email}`} className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaEnvelope size={18} />
                 </a>
               )}
@@ -217,9 +217,9 @@ export default function Hero() {
 
           {/* Right Column: Avatar/Profile */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end items-center">
-            <div ref={avatarRef} className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl transform-gpu will-change-transform bg-slate-900/40 backdrop-blur-sm p-4">
+            <div ref={avatarRef} className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden border border-stone-700/50 shadow-2xl transform-gpu will-change-transform bg-stone-900/40 backdrop-blur-sm p-4">
               <div className="absolute inset-0 -z-10 flex items-center justify-center">
-                <div className="w-[80%] h-[80%] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-25 blur-3xl"></div>
+                <div className="w-[80%] h-[80%] rounded-full bg-gradient-to-br from-orange-400 to-violet-500 opacity-20 blur-3xl"></div>
               </div>
               <img
                 src={about?.profileImage || profileHero}

@@ -75,21 +75,21 @@ export default function AdminDashboard() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+            <div className="min-h-screen bg-stone-950 flex items-center justify-center">
                 <div className="text-white">Loading...</div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-900">
+        <div className="min-h-screen bg-stone-950">
             {/* Header */}
-            <header className="bg-slate-800 border-b border-slate-700 sticky top-0 z-40">
+            <header className="bg-stone-900 border-b border-stone-800 sticky top-0 z-40">
                 <div className="flex items-center justify-between px-6 py-4">
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => setSidebarOpen(!sidebarOpen)}
-                            className="text-slate-300 hover:text-white md:hidden"
+                            className="text-stone-300 hover:text-white md:hidden"
                         >
                             {sidebarOpen ? <FiX size={24} /> : <FiMenu size={24} />}
                         </button>
@@ -98,11 +98,11 @@ export default function AdminDashboard() {
                     <div className="flex items-center gap-4">
                         <div className="text-right">
                             <p className="text-white font-semibold">{user?.displayName || 'Admin'}</p>
-                            <p className="text-slate-400 text-sm">{user?.email}</p>
+                            <p className="text-stone-400 text-sm">{user?.email}</p>
                         </div>
                         <button
                             onClick={handleLogout}
-                            className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                            className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
                             title="Logout"
                         >
                             <FiLogOut size={20} />
@@ -115,55 +115,55 @@ export default function AdminDashboard() {
                 {/* Sidebar */}
                 <aside
                     className={`${sidebarOpen ? 'w-64' : 'w-0'
-                        } bg-slate-800 border-r border-slate-700 transition-all duration-300 overflow-hidden md:w-64`}
+                        } bg-stone-900 border-r border-stone-800 transition-all duration-300 overflow-hidden md:w-64`}
                 >
                     <nav className="p-6 space-y-4">
                         <a
                             href="/admin/dashboard"
-                            className="block px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
+                            className="block px-4 py-2 rounded-lg bg-orange-600 text-white font-semibold hover:bg-orange-700 transition"
                         >
                             📊 Dashboard
                         </a>
                         <a
                             href="/admin/messages"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             💬 Messages ({stats.messages})
                         </a>
                         <a
                             href="/admin/blogs"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             📝 Blogs ({stats.blogs})
                         </a>
                         <a
                             href="/admin/projects"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             🚀 Projects ({stats.projects})
                         </a>
                         <a
                             href="/admin/skills"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             💻 Skills ({stats.skills})
                         </a>
                         <a
                             href="/admin/about"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             ℹ️ About
                         </a>
                         <a
                             href="/admin/experiences"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             👔 Experiences ({stats.experiences})
                         </a>
-                        <hr className="border-slate-700" />
+                        <hr className="border-stone-800" />
                         <a
                             href="/"
-                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                            className="block px-4 py-2 rounded-lg text-stone-300 hover:bg-stone-850 transition"
                         >
                             ← Back to Portfolio
                         </a>
@@ -210,12 +210,12 @@ export default function AdminDashboard() {
                         </div>
 
                         {/* Quick Actions */}
-                        <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
+                        <div className="bg-stone-900 rounded-lg p-6 border border-stone-800">
                             <h3 className="text-xl font-bold text-white mb-4">Quick Actions</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <a
                                     href="/admin/blogs/new"
-                                    className="p-4 bg-blue-600/10 hover:bg-blue-600/20 border border-blue-600 rounded-lg text-blue-400 font-semibold transition"
+                                    className="p-4 bg-orange-600/10 hover:bg-orange-600/20 border border-orange-600 rounded-lg text-orange-400 font-semibold transition"
                                 >
                                     ➕ Add New Blog
                                 </a>
@@ -233,7 +233,7 @@ export default function AdminDashboard() {
                                 </a>
                                 <a
                                     href="/admin/experiences/new"
-                                    className="p-4 bg-orange-600/10 hover:bg-orange-600/20 border border-orange-600 rounded-lg text-orange-400 font-semibold transition"
+                                    className="p-4 bg-yellow-650/10 hover:bg-yellow-650/20 border border-yellow-650 rounded-lg text-yellow-400 font-semibold transition"
                                 >
                                     ➕ Add New Experience
                                 </a>
@@ -260,10 +260,10 @@ function StatCard({
     return (
         <a
             href={link}
-            className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-blue-500 hover:bg-slate-750 transition cursor-pointer"
+            className="bg-stone-900 rounded-lg p-6 border border-stone-850 hover:border-orange-500 hover:bg-stone-850 transition cursor-pointer"
         >
             <div className="text-3xl mb-2">{icon}</div>
-            <p className="text-slate-400 text-sm">{title}</p>
+            <p className="text-stone-400 text-sm">{title}</p>
             <p className="text-3xl font-bold text-white">{value}</p>
         </a>
     );

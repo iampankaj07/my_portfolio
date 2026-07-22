@@ -73,13 +73,13 @@ export default function AdminContacts() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 p-6">
+        <div className="min-h-screen bg-stone-950 p-6">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/dashboard')}
-                        className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -93,24 +93,24 @@ export default function AdminContacts() {
                 )}
 
                 {loading ? (
-                    <div className="text-center text-slate-400 py-12">Loading data from Firebase...</div>
+                    <div className="text-center text-stone-400 py-12">Loading data from Firebase...</div>
                 ) : (
                     <div className="space-y-12">
                         
                         {/* Section 1: Main About Bio Details */}
-                        <div className="bg-slate-800 rounded-3xl border border-slate-700 p-8 shadow-xl">
-                            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-slate-700">
+                        <div className="bg-stone-900 rounded-3xl border border-stone-800 p-8 shadow-xl">
+                            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-stone-800">
                                 <div>
                                     <p className="text-cyan-400 uppercase tracking-widest text-xs font-semibold mb-2">Homepage & Hero Section</p>
                                     <h2 className="text-2xl font-bold text-white">About Bio Details</h2>
-                                    <p className="mt-1 text-sm text-slate-400">Controls your name, job role headline, descriptions, and profiles in the hero section.</p>
+                                    <p className="mt-1 text-sm text-stone-400">Controls your name, job role headline, descriptions, and profiles in the hero section.</p>
                                 </div>
                                 <div className="flex gap-3">
                                     {aboutBio ? (
                                         <>
                                             <button
                                                 onClick={() => navigate(`/admin/about-bio/${aboutBio.id}/edit`)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
                                             >
                                                 <FiEdit2 size={16} /> Edit Bio
                                             </button>
@@ -147,27 +147,27 @@ export default function AdminContacts() {
                                                 <FiUser className="text-cyan-400" /> {aboutBio.name}
                                             </h3>
                                             <p className="text-cyan-400 font-medium text-sm">{aboutBio.role || 'No role headline set'}</p>
-                                            {aboutBio.herodesc && <p className="text-slate-300 text-sm italic max-w-2xl">"{aboutBio.herodesc}"</p>}
+                                            {aboutBio.herodesc && <p className="text-stone-300 text-sm italic max-w-2xl">"{aboutBio.herodesc}"</p>}
                                         </div>
                                     </div>
 
-                                    <div className="bg-slate-900/50 rounded-2xl p-6 border border-slate-700/50">
+                                    <div className="bg-stone-950/50 rounded-2xl p-6 border border-stone-800/50">
                                         <h4 className="text-xs uppercase tracking-wider text-slate-500 mb-2 font-bold">Biography Text</h4>
-                                        <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{aboutBio.description || 'No detailed biography entered.'}</p>
+                                        <p className="text-sm text-stone-300 leading-relaxed whitespace-pre-wrap">{aboutBio.description || 'No detailed biography entered.'}</p>
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                        <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+                                        <div className="bg-stone-950/40 border border-slate-800 rounded-xl p-4">
                                             <span className="text-xs text-slate-500 block mb-1">GitHub</span>
-                                            <span className="text-sm font-medium text-slate-300 truncate block">{aboutBio.github || 'Not linked'}</span>
+                                            <span className="text-sm font-medium text-stone-300 truncate block">{aboutBio.github || 'Not linked'}</span>
                                         </div>
-                                        <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+                                        <div className="bg-stone-950/40 border border-slate-800 rounded-xl p-4">
                                             <span className="text-xs text-slate-500 block mb-1">LinkedIn</span>
-                                            <span className="text-sm font-medium text-slate-300 truncate block">{aboutBio.linkedin || 'Not linked'}</span>
+                                            <span className="text-sm font-medium text-stone-300 truncate block">{aboutBio.linkedin || 'Not linked'}</span>
                                         </div>
-                                        <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+                                        <div className="bg-stone-950/40 border border-slate-800 rounded-xl p-4">
                                             <span className="text-xs text-slate-500 block mb-1">Bio Email</span>
-                                            <span className="text-sm font-medium text-slate-300 truncate block">{aboutBio.email || 'Not set'}</span>
+                                            <span className="text-sm font-medium text-stone-300 truncate block">{aboutBio.email || 'Not set'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -177,19 +177,19 @@ export default function AdminContacts() {
                         </div>
 
                         {/* Section 2: Footer Contact Info */}
-                        <div className="bg-slate-800 rounded-3xl border border-slate-700 p-8 shadow-xl">
-                            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-slate-700">
+                        <div className="bg-stone-900 rounded-3xl border border-stone-800 p-8 shadow-xl">
+                            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-stone-800">
                                 <div>
                                     <p className="text-cyan-400 uppercase tracking-widest text-xs font-semibold mb-2">Footer Info Details</p>
                                     <h2 className="text-2xl font-bold text-white">Footer Contact Details</h2>
-                                    <p className="mt-1 text-sm text-slate-400">Controls email, phone number, and locations displayed at the bottom footer of all pages.</p>
+                                    <p className="mt-1 text-sm text-stone-400">Controls email, phone number, and locations displayed at the bottom footer of all pages.</p>
                                 </div>
                                 <div className="flex gap-3">
                                     {contact ? (
                                         <>
                                             <button
                                                 onClick={() => navigate(`/admin/about/${contact.id}/edit`)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
                                             >
                                                 <FiEdit2 size={16} /> Edit Contact
                                             </button>
@@ -213,21 +213,21 @@ export default function AdminContacts() {
 
                             {contact ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                                    <div className="rounded-2xl bg-slate-900/40 p-5 border border-slate-700/50 flex items-start gap-4">
+                                    <div className="rounded-2xl bg-stone-950/40 p-5 border border-stone-800/50 flex items-start gap-4">
                                         <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400"><FiMail size={20} /></div>
                                         <div>
                                             <span className="text-xs text-slate-500 uppercase tracking-wider block mb-1">Email</span>
                                             <span className="text-base font-semibold text-white break-all">{contact.email || 'Not set'}</span>
                                         </div>
                                     </div>
-                                    <div className="rounded-2xl bg-slate-900/40 p-5 border border-slate-700/50 flex items-start gap-4">
+                                    <div className="rounded-2xl bg-stone-950/40 p-5 border border-stone-800/50 flex items-start gap-4">
                                         <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400"><FiPhone size={20} /></div>
                                         <div>
                                             <span className="text-xs text-slate-500 uppercase tracking-wider block mb-1">Phone</span>
                                             <span className="text-base font-semibold text-white">{contact.phone || 'Not set'}</span>
                                         </div>
                                     </div>
-                                    <div className="rounded-2xl bg-slate-900/40 p-5 border border-slate-700/50 flex items-start gap-4">
+                                    <div className="rounded-2xl bg-stone-950/40 p-5 border border-stone-800/50 flex items-start gap-4">
                                         <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400"><FiMapPin size={20} /></div>
                                         <div>
                                             <span className="text-xs text-slate-500 uppercase tracking-wider block mb-1">Location</span>
@@ -235,7 +235,7 @@ export default function AdminContacts() {
                                         </div>
                                     </div>
                                     {contact.address && (
-                                        <div className="col-span-1 sm:col-span-3 rounded-2xl bg-slate-900/40 p-5 border border-slate-700/50">
+                                        <div className="col-span-1 sm:col-span-3 rounded-2xl bg-stone-950/40 p-5 border border-stone-800/50">
                                             <span className="text-xs text-slate-500 uppercase tracking-wider block mb-1">Full Address</span>
                                             <span className="text-sm text-slate-200">{contact.address}</span>
                                         </div>

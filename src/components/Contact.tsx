@@ -77,15 +77,15 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="py-20 bg-slate-900 text-white" ref={ref}>
+    <section id="contact" className="py-20 bg-stone-950 text-white" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className={`text-4xl md:text-4xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Get in Touch</h2>
         <div className={`grid md:grid-cols-2 gap-12 max-w-6xl mx-auto reveal reveal-up ${isVisible ? 'is-visible' : ''}`} style={{ transitionDelay: '200ms' }}>
           <div>
-            <h3 className="text-2xl font-bold mb-6 text-cyan-400">Contact Information</h3>
+            <h3 className="text-2xl font-bold mb-6 text-orange-400">Contact Information</h3>
             <div className="space-y-6">
               <div className="flex items-start group">
-                <FaEnvelope className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
+                <FaEnvelope className="w-6 h-6 text-orange-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Email</h4>
                   <p className="text-slate-400">
@@ -94,7 +94,7 @@ const Contact = () => {
                 </div>
               </div>
               <div className="flex items-start group">
-                <FaPhone className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
+                <FaPhone className="w-6 h-6 text-orange-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Phone</h4>
                   <p className="text-slate-400">
@@ -103,7 +103,7 @@ const Contact = () => {
                 </div>
               </div>
               <div className="flex items-start group">
-                <FaMapMarkedAlt className="w-6 h-6 text-cyan-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
+                <FaMapMarkedAlt className="w-6 h-6 text-orange-500 mt-1 mr-4 group-hover:scale-110 transition-transform" />
                 <div>
                   <h4 className="font-medium mb-1 text-slate-200">Location</h4>
                   <p className="text-slate-400">
@@ -128,7 +128,7 @@ const Contact = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none"
+                className="w-full px-4 py-3 bg-stone-900 border border-stone-800 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-white outline-none"
                 required
               />
             </div>
@@ -145,7 +145,7 @@ const Contact = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none"
+                className="w-full px-4 py-3 bg-stone-900 border border-stone-800 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-white outline-none"
                 required
               />
             </div>
@@ -162,14 +162,14 @@ const Contact = () => {
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
-                className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all text-white outline-none resize-none"
+                className="w-full px-4 py-3 bg-stone-900 border border-stone-800 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-white outline-none resize-none"
                 required
               ></textarea>
             </div>
             <button
               ref={buttonRef}
               type="submit"
-              className="w-full bg-cyan-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-cyan-600 transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-cyan-500/20 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2 relative overflow-hidden"
+              className="w-full bg-orange-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-orange-600 transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-orange-500/20 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2 relative overflow-hidden"
               disabled={loading}
             >
               {loading ? (

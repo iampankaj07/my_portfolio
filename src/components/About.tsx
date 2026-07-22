@@ -123,13 +123,13 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 bg-slate-800">
+    <section id="about" className="py-20 bg-stone-900">
       <div className="container mx-auto px-6">
         <h2 className="text-4xl md:text-4xl font-bold text-white text-center mb-16">
           {'About Me'}
         </h2>
         <div className="max-w-4xl mx-auto">
-          <p className="text-lg text-slate-300 mb-12 leading-relaxed">
+          <p className="text-lg text-stone-300 mb-12 leading-relaxed">
             {about?.description || ''}
           </p>
 
@@ -169,15 +169,15 @@ export default function About() {
             {highlights.map((highlight, index) => (
               <div
                 key={index}
-                className="bg-slate-900 p-6 rounded-lg border border-slate-700 hover:border-cyan-500 transition-all hover:scale-105"
+                className="bg-stone-800 p-6 rounded-lg border border-stone-700 hover:border-orange-500/60 transition-all hover:scale-105"
               >
                 <div className="flex items-start gap-4">
-                  <div className="text-cyan-400 mt-1">{highlight.icon}</div>
+                  <div className="text-orange-400 mt-1">{highlight.icon}</div>
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-2">
                       {highlight.title}
                     </h3>
-                    <p className="text-slate-400">{highlight.description}</p>
+                    <p className="text-stone-400">{highlight.description}</p>
                   </div>
                 </div>
               </div>

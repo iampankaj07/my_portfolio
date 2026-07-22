@@ -8,7 +8,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#06b6d4', // cyan-500
+        primary: '#f97316', // orange-500
+        accent: '#a78bfa', // violet-400
       },
       fontFamily: {
         sans: ['Outfit', 'sans-serif'],

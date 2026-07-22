@@ -45,7 +45,7 @@ function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white overflow-x-hidden">
+    <div className="min-h-screen bg-stone-950 text-white overflow-x-hidden">
       <Header isDark={isDark} toggleTheme={toggleTheme} />
       <Hero />
       <About />

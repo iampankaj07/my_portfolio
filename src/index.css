@@ -4,18 +4,19 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #06b6d4;
+  --color-primary: #f97316;
+  --color-accent: #a78bfa;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: 'Outfit', sans-serif;
-  background-color: #0f172a; /* bg-slate-900 */
+  background-color: #0c0a09; /* stone-950 */
 }
 
 body {
-  background-color: #0f172a; /* bg-slate-900 */
-  color: #e2e8f0; /* slate-200 */
+  background-color: #0c0a09; /* stone-950 */
+  color: #d6d3d1; /* stone-300 */
   font-size: 16px;
   line-height: 1.65;
   letter-spacing: 0;
@@ -26,7 +27,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #fafaf9; /* stone-50 — warm white */
 }
 
 h1 {
@@ -90,11 +91,11 @@ h3 {
 
 @layer utilities {
   .bg-primary\/10 {
-    background-color: rgb(37 99 235 / 0.1);
+    background-color: rgb(249 115 22 / 0.1);
   }
   
   .bg-primary\/90 {
-    background-color: rgb(37 99 235 / 0.9);
+    background-color: rgb(249 115 22 / 0.9);
   }
 }
 
@@ -111,8 +112,8 @@ h3 {
 
 .glass-nav {
   backdrop-filter: blur(8px) saturate(120%);
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
 .scroll-indicator {
@@ -129,7 +130,7 @@ h3 {
 .scroll-indicator .dot {
   width: 8px;
   height: 8px;
-  background: linear-gradient(90deg, var(--color-primary), #7dd3fc);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   border-radius: 999px;
   animation: bounce 1.6s infinite;
 }
@@ -194,15 +195,15 @@ h3 {
   perspective: 1200px;
   background-clip: padding-box;
   border-radius: 18px;
-  background-color: rgba(30, 41, 59, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(41, 37, 36, 0.45); /* stone-800 with alpha */
+  border: 1px solid rgba(255, 255, 255, 0.06);
   transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(12, 10, 9, 0.4);
 }
 
 .animated-card:hover {
-  border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.1);
+  border-color: rgba(249, 115, 22, 0.25);
+  box-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.08);
 }
 
 .animated-card::before {
@@ -220,7 +221,7 @@ h3 {
 .card-light {
   width: 220px;
   height: 220px;
-  background: radial-gradient(circle at center, rgba(96,218,255,0.18), rgba(96,218,255,0.06) 35%, rgba(96,218,255,0.02) 60%, transparent 70%);
+  background: radial-gradient(circle at center, rgba(249,115,22,0.14), rgba(249,115,22,0.05) 35%, rgba(249,115,22,0.02) 60%, transparent 70%);
   transform: translate(-50%, -50%);
   opacity: 0;
 }
@@ -232,7 +233,7 @@ h3 {
 
 /* Project card specific styles */
 .project-image-mask img { will-change: transform; }
-.project-overlay { background: linear-gradient(180deg, rgba(6,182,212,0.12), rgba(15,23,42,0.6)); opacity: 0; transform: translateY(8px); transition: opacity .48s ease, transform .48s ease; }
+.project-overlay { background: linear-gradient(180deg, rgba(249,115,22,0.10), rgba(12,10,9,0.6)); opacity: 0; transform: translateY(8px); transition: opacity .48s ease, transform .48s ease; }
 .tech-chip { transform: translateY(8px); opacity: 0; }
 .project-cta { transform: translateY(8px); opacity: 0; }
 
@@ -260,6 +261,6 @@ h3 {
 }
 
 /* Footer / back-to-top styles */
-.social-icon { color: rgba(226,232,240,0.9); padding: 0.5rem; border-radius: 9999px; transition: transform .24s ease, color .18s ease; }
-.social-icon:hover { transform: translateY(-4px) scale(1.08); color: #2dd4bf; }
+.social-icon { color: rgba(214,211,209,0.9); padding: 0.5rem; border-radius: 9999px; transition: transform .24s ease, color .18s ease; }
+.social-icon:hover { transform: translateY(-4px) scale(1.08); color: #f97316; }
 .circle-progress { transition: stroke-dashoffset 0.25s linear; transform-origin: center; }

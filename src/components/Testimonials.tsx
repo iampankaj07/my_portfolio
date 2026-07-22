@@ -21,14 +21,14 @@ export default function Testimonials() {
     }, []);
 
     return (
-        <section id="testimonials" className="py-16 bg-slate-900 text-white">
+        <section id="testimonials" className="py-16 bg-stone-900 text-white">
             <div className="container mx-auto px-6">
                 <h2 className="text-3xl md:text-4xl font-bold text-center mb-8">What people say</h2>
                 <div ref={wrap} className="flex gap-6 overflow-hidden justify-center items-start">
                     {testimonials.map((t) => (
-                        <div key={t.id} className="testimonial-card bg-slate-800 p-6 rounded-xl shadow-lg w-80">
-                            <p className="text-slate-300 mb-4">“{t.text}”</p>
-                            <div className="text-sm font-semibold text-cyan-400">{t.author}</div>
+                        <div key={t.id} className="testimonial-card bg-stone-800 p-6 rounded-xl shadow-lg w-80">
+                            <p className="text-stone-300 mb-4">“{t.text}”</p>
+                            <div className="text-sm font-semibold text-orange-400">{t.author}</div>
                         </div>
                     ))}
                 </div>

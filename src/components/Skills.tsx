@@ -34,12 +34,12 @@ const Skills = () => {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.1 });
 
   return (
-    <section id="skills" className="py-20 bg-slate-800 text-white border-y border-slate-700" ref={ref}>
+    <section id="skills" className="py-20 bg-stone-900 text-white border-y border-stone-800" ref={ref}>
       <div className="container mx-auto px-6">
         <h2 className={`text-4xl md:text-4xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Technical stack used</h2>
         {loading ? (
           <div className="flex justify-center items-center h-32">
-            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
+            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-orange-500"></div>
           </div>
         ) : error ? (
           <p className="text-center text-red-400">{error}</p>
@@ -48,7 +48,7 @@ const Skills = () => {
             {skills.map((skill, index) => (
               <AnimatedCard key={skill.id} index={index} className="flex flex-col items-center p-6">
                 <div className="mb-4 relative">
-                  <div className="absolute inset-0 bg-cyan-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500"></div>
+                  <div className="absolute inset-0 bg-orange-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500"></div>
                   <img
                     src={skill.image}
                     alt={skill.name}
@@ -57,8 +57,8 @@ const Skills = () => {
                     className="w-14 h-14 object-contain relative z-10 filter group-hover:brightness-110 transition-all"
                   />
                 </div>
-                <span className="text-base font-semibold text-slate-300 group-hover:text-cyan-400 transition-colors">{skill.name}</span>
-                <span className="text-xs text-slate-500 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">{skill.description}</span>
+                <span className="text-base font-semibold text-stone-300 group-hover:text-orange-400 transition-colors">{skill.name}</span>
+                <span className="text-xs text-stone-500 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">{skill.description}</span>
               </AnimatedCard>
             ))}
           </div>

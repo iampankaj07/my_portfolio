@@ -98,19 +98,19 @@ export default function BlogForm() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-                <div className="text-slate-400">Loading...</div>
+            <div className="min-h-screen bg-stone-950 flex items-center justify-center">
+                <div className="text-stone-400">Loading...</div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-900 p-6">
+        <div className="min-h-screen bg-stone-950 p-6">
             <div className="max-w-4xl mx-auto">
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/blogs')}
-                        className="p-2 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -126,9 +126,9 @@ export default function BlogForm() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="bg-slate-800 rounded-lg p-6 border border-slate-700 space-y-6">
+                    <div className="bg-stone-900 rounded-lg p-6 border border-stone-800 space-y-6">
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">
+                            <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Title *
                             </label>
                             <input
@@ -138,12 +138,12 @@ export default function BlogForm() {
                                 onChange={handleChange}
                                 placeholder="Enter blog title"
                                 required
-                                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">
+                            <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Author *
                             </label>
                             <input
@@ -153,13 +153,13 @@ export default function BlogForm() {
                                 onChange={handleChange}
                                 placeholder="Enter author name"
                                 required
-                                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div>
-                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                <label className="block text-sm font-medium text-stone-300 mb-2">
                                     Category
                                 </label>
                                 <input
@@ -168,12 +168,12 @@ export default function BlogForm() {
                                     value={formData.category}
                                     onChange={handleChange}
                                     placeholder="e.g., Technology, Programming"
-                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                <label className="block text-sm font-medium text-stone-300 mb-2">
                                     Image URL
                                 </label>
                                 <input
@@ -182,12 +182,12 @@ export default function BlogForm() {
                                     value={formData.image}
                                     onChange={handleChange}
                                     placeholder="https://example.com/image.jpg"
-                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                <label className="block text-sm font-medium text-stone-300 mb-2">
                                     Read Time
                                 </label>
                                 <input
@@ -196,13 +196,13 @@ export default function BlogForm() {
                                     value={formData.readTime}
                                     onChange={handleChange}
                                     placeholder="e.g., 5 min read"
-                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-2">
+                            <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Content *
                             </label>
                             <textarea
@@ -212,7 +212,7 @@ export default function BlogForm() {
                                 placeholder="Enter blog content"
                                 required
                                 rows={10}
-                                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
                             />
                         </div>
 
@@ -220,7 +220,7 @@ export default function BlogForm() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="flex items-center gap-2 px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-600 text-white font-semibold rounded-lg transition"
+                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
                             >
                                 <FiSave size={20} />
                                 {saving ? 'Saving...' : 'Save Blog'}
@@ -228,7 +228,7 @@ export default function BlogForm() {
                             <button
                                 type="button"
                                 onClick={() => navigate('/admin/blogs')}
-                                className="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
+                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
                             >
                                 Cancel
                             </button>
