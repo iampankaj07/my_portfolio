@@ -7,8 +7,9 @@ interface Project {
     id: string;
     title?: string;
     description?: string;
-    technology?: string;
-    link?: string;
+    technologies?: string[];
+    demo?: string;
+    github?: string;
     createdAt?: any;
 }
 
@@ -86,7 +87,7 @@ export default function AdminProjects() {
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex-1">
                                         <h3 className="text-xl font-semibold text-white">{project.title || 'Untitled'}</h3>
-                                        <p className="text-slate-400 text-sm mt-1">{project.technology}</p>
+                                        <p className="text-slate-400 text-sm mt-1">{Array.isArray(project.technologies) ? project.technologies.join(', ') : ''}</p>
                                     </div>
                                     <div className="flex gap-2">
                                         <button
@@ -104,9 +105,9 @@ export default function AdminProjects() {
                                     </div>
                                 </div>
                                 <p className="text-slate-300 text-sm line-clamp-2">{project.description}</p>
-                                {project.link && (
+                                {project.demo && (
                                     <a
-                                        href={project.link}
+                                        href={project.demo}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-blue-400 hover:text-blue-300 text-sm mt-3 inline-block"

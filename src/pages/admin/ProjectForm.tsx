@@ -9,9 +9,9 @@ export default function ProjectForm() {
     const [formData, setFormData] = useState({
         title: '',
         description: '',
-        technology: '',
+        technologies: '',
         image: '',
-        link: '',
+        demo: '',
         github: '',
     });
     const [loading, setLoading] = useState(!!id);
@@ -35,9 +35,9 @@ export default function ProjectForm() {
                 setFormData({
                     title: p.title || '',
                     description: p.description || '',
-                    technology: p.technology || '',
+                    technologies: Array.isArray(p.technologies) ? p.technologies.join(', ') : (p.technology || ''),
                     image: p.image || '',
-                    link: p.link || '',
+                    demo: p.demo || p.link || '',
                     github: p.github || '',
                 });
             }
@@ -61,10 +61,18 @@ export default function ProjectForm() {
         setError('');
 
         try {
+            // Convert comma-separated technologies string to array
+            const dataToSave = {
+                ...formData,
+                technologies: formData.technologies
+                    .split(',')
+                    .map((t: string) => t.trim())
+                    .filter((t: string) => t.length > 0),
+            };
             if (id) {
-                await projectAdminService.updateProject(id, formData);
+                await projectAdminService.updateProject(id, dataToSave);
             } else {
-                await projectAdminService.addProject(formData);
+                await projectAdminService.addProject(dataToSave);
             }
             navigate('/admin/projects');
         } catch (err: any) {
@@ -138,12 +146,12 @@ export default function ProjectForm() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-slate-300 mb-2">
-                                    Technology *
+                                    Technologies * <span className="text-slate-500 font-normal">(comma-separated)</span>
                                 </label>
                                 <input
                                     type="text"
-                                    name="technology"
-                                    value={formData.technology}
+                                    name="technologies"
+                                    value={formData.technologies}
                                     onChange={handleChange}
                                     placeholder="e.g., React, Node.js, Firebase"
                                     required
@@ -169,12 +177,12 @@ export default function ProjectForm() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-slate-300 mb-2">
-                                    Project Link
+                                    Demo Link
                                 </label>
                                 <input
                                     type="url"
-                                    name="link"
-                                    value={formData.link}
+                                    name="demo"
+                                    value={formData.demo}
                                     onChange={handleChange}
                                     placeholder="https://example.com"
                                     className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
