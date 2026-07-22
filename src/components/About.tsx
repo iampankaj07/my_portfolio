@@ -125,8 +125,8 @@ export default function About() {
   return (
     <section id="about" className="py-20 bg-slate-800">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-16">
-          {about ? `About — ${about.name || ''}` : 'About Me'}
+        <h2 className="text-4xl md:text-4xl font-bold text-white text-center mb-16">
+          {'About Me'}
         </h2>
         <div className="max-w-4xl mx-auto">
           <p className="text-lg text-slate-300 mb-12 leading-relaxed">

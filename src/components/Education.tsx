@@ -35,13 +35,13 @@ const Education = () => {
   return (
     <section id="education" className="py-20 bg-slate-900 text-white" ref={ref}>
       <div className="container mx-auto px-4">
-        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>
+        <h2 className={`text-4xl md:text-4xl font-bold text-center mb-16 reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>
           Education
         </h2>
         <div className="max-w-3xl mx-auto">
           {educations.map((edu, index) => (
-            <div 
-              key={edu.id} 
+            <div
+              key={edu.id}
               className={`relative pl-8 pb-12 last:pb-0 group reveal reveal-up ${isVisible ? 'is-visible' : ''}`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >

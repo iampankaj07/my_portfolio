@@ -37,7 +37,7 @@ const Projects = () => {
   return (
     <section id="projects" className="py-20 bg-slate-900 text-white" ref={ref}>
       <div className="container mx-auto px-6">
-        <h2 className={`text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Featured Projects</h2>
+        <h2 className={`text-4xl md:text-4xl font-bold text-center mb-16 text-white reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>Featured Projects</h2>
         {loading ? (
           <div className="flex justify-center items-center h-48">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-500"></div>
