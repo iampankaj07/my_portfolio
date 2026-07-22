@@ -114,6 +114,7 @@ import { FaEnvelope, FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useFadeUp, useParallax, useStagger } from '../hooks/animationHooks';
 import profileHero from '../assets/profile-hero.png';
 import profileFallback from '../assets/profile.jpg';
+import resumePdf from '../assets/Pankaj-Dulal-Resume.pdf';
 import { getAbout, AboutInfo } from '../services/aboutService';
 
 export default function Hero() {
@@ -166,7 +167,7 @@ export default function Hero() {
                 {about?.role || 'Flutter Developer | Mobile App Developer'}
               </p>
             </div>
-            
+
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 stagger">
               {about?.herodesc || 'Building high-performance web systems and mobile applications with modern stacks and premium micro-animations.'}
             </p>
@@ -185,8 +186,8 @@ export default function Hero() {
                 Contact Me
               </a>
               <a
-                href="/pankaj-dulal-resume.pdf"
-                download
+                href={resumePdf}
+                download="Pankaj-Dulal-Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
                 aria-label="Download CV"
               >
@@ -198,17 +199,17 @@ export default function Hero() {
             {/* Social links */}
             <div className="flex justify-center lg:justify-start items-center gap-3.5 pt-4 stagger">
               {about?.github && (
-                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaGithub size={18} />
                 </a>
               )}
               {about?.linkedin && (
-                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaLinkedin size={18} />
                 </a>
               )}
               {about?.email && (
-                <a href={`mailto:${about.email}`} className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a href={`mailto:${about.email}`} className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
                   <FaEnvelope size={18} />
                 </a>
               )}
@@ -217,7 +218,7 @@ export default function Hero() {
 
           {/* Right Column: Avatar/Profile */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end items-center">
-            <div ref={avatarRef} className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl transform-gpu will-change-transform bg-slate-900/40 backdrop-blur-sm p-4">
+            <div ref={avatarRef} className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden border border-stone-700/50 shadow-2xl transform-gpu will-change-transform bg-stone-900/40 backdrop-blur-sm p-4">
               <div className="absolute inset-0 -z-10 flex items-center justify-center">
                 <div className="w-[80%] h-[80%] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-25 blur-3xl"></div>
               </div>
