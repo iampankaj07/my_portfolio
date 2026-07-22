@@ -27,6 +27,7 @@ import PageTransition from './components/ui/PageTransition';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import Footer from './components/Footer';
+import AdminAnalytics from './pages/admin/AdminAnalytics';
 
 // Home page component
 function HomePage() {
@@ -75,6 +76,14 @@ function App() {
           element={
             <ProtectedRoute>
               <PageTransition><AdminDashboard /></PageTransition>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/analytics"
+          element={
+            <ProtectedRoute>
+              <PageTransition><AdminAnalytics /></PageTransition>
             </ProtectedRoute>
           }
         />

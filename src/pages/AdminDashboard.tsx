@@ -12,6 +12,9 @@ import {
 } from '../services/adminDataService';
 import { FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../firebaseConfig';
+
 export default function AdminDashboard() {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [loading, setLoading] = useState(true);
@@ -23,6 +26,7 @@ export default function AdminDashboard() {
         skills: 0,
         experiences: 0,
         contacts: 0,
+        visitors: 0,
     });
     const navigate = useNavigate();
 
@@ -42,13 +46,14 @@ export default function AdminDashboard() {
 
     const loadStats = async () => {
         try {
-            const [messages, blogs, projects, skills, experiences, latestContact] = await Promise.all([
+            const [messages, blogs, projects, skills, experiences, latestContact, analyticsSnap] = await Promise.all([
                 contactAdminService.getMessages(),
                 blogAdminService.getBlogs(),
                 projectAdminService.getProjects(),
                 skillsAdminService.getSkills(),
                 experienceAdminService.getExperiences(),
                 contactInfoAdminService.getLatestContact(),
+                getDocs(collection(db, 'analytics_events')),
             ]);
 
             setStats({
@@ -58,6 +63,7 @@ export default function AdminDashboard() {
                 skills: skills.length,
                 experiences: experiences.length,
                 contacts: latestContact ? 1 : 0,
+                visitors: analyticsSnap.size,
             });
         } catch (error) {
             console.error('Failed to load stats:', error);
@@ -160,6 +166,12 @@ export default function AdminDashboard() {
                         >
                             👔 Experiences ({stats.experiences})
                         </a>
+                        <a
+                            href="/admin/analytics"
+                            className="block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition"
+                        >
+                            📈 Visitor Analytics ({stats.visitors})
+                        </a>
                         <hr className="border-slate-700" />
                         <a
                             href="/"
@@ -176,7 +188,7 @@ export default function AdminDashboard() {
                         <h2 className="text-3xl font-bold text-white mb-8">Welcome to Admin Panel</h2>
 
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
                             <StatCard
                                 title="Messages"
                                 value={stats.messages}
@@ -206,6 +218,12 @@ export default function AdminDashboard() {
                                 value={stats.experiences}
                                 icon="👔"
                                 link="/admin/experiences"
+                            />
+                            <StatCard
+                                title="Visitor Hits"
+                                value={stats.visitors}
+                                icon="📈"
+                                link="/admin/analytics"
                             />
                         </div>
 

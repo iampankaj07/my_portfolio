@@ -3,6 +3,7 @@ import { FaEnvelope, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
 import { sendEmail } from "../services/emailServices"; // EmailJS service
 import { saveToFirebase, getFooterContactInfo } from "../services/contactServices"; // Firebase service
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { analyticsService } from "../services/analyticsService";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -32,6 +33,14 @@ const Contact = () => {
       await saveToFirebase(formData);
       await sendEmail(formData);
       setSuccessMessage("Message sent successfully!");
+      
+      // Track contact submit event with email and parameters
+      analyticsService.trackEvent(
+        'contact_submit', 
+        { name: formData.name }, 
+        formData.email
+      );
+
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error(error);

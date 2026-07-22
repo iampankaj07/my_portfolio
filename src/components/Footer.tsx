@@ -3,6 +3,7 @@ import { FaFacebook, FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt }
 import { Link } from 'react-router-dom';
 import useBackToTop from '../hooks/useBackToTop';
 import { getFooterContactInfo } from '../services/contactServices';
+import { analyticsService } from '../services/analyticsService';
 
 interface FooterContactInfo {
     email?: string;
@@ -47,10 +48,24 @@ const Footer: React.FC = () => {
                             Building high-performance web systems with modern stacks, premium micro-animations, and clean interface designs. Let's create something exceptional together.
                         </p>
                         <div className="flex items-center gap-4 pt-2">
-                            <a href="https://github.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300 shadow-md" aria-label="GitHub">
+                            <a 
+                                href="https://github.com" 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                onClick={() => analyticsService.trackEvent('github_click')}
+                                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300 shadow-md" 
+                                aria-label="GitHub"
+                            >
                                 <FaGithub size={16} />
                             </a>
-                            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300 shadow-md" aria-label="LinkedIn">
+                            <a 
+                                href="https://linkedin.com" 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                onClick={() => analyticsService.trackEvent('linkedin_click')}
+                                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300 shadow-md" 
+                                aria-label="LinkedIn"
+                            >
                                 <FaLinkedin size={16} />
                             </a>
                             <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300 shadow-md" aria-label="Facebook">

@@ -116,6 +116,7 @@ import profileHero from '../assets/profile-hero.png';
 import profileFallback from '../assets/profile.jpg';
 import resumePdf from '../assets/Pankaj-Dulal-Resume.pdf';
 import { getAbout, AboutInfo } from '../services/aboutService';
+import { analyticsService } from '../services/analyticsService';
 
 export default function Hero() {
   const [about, setAbout] = useState<AboutInfo | null>(null);
@@ -188,6 +189,7 @@ export default function Hero() {
               <a
                 href={resumePdf}
                 download="Pankaj-Dulal-Resume.pdf"
+                onClick={() => analyticsService.trackEvent('resume_download')}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
                 aria-label="Download CV"
               >
@@ -199,12 +201,24 @@ export default function Hero() {
             {/* Social links */}
             <div className="flex justify-center lg:justify-start items-center gap-3.5 pt-4 stagger">
               {about?.github && (
-                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a 
+                  href={about.github} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  onClick={() => analyticsService.trackEvent('github_click')}
+                  className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md"
+                >
                   <FaGithub size={18} />
                 </a>
               )}
               {about?.linkedin && (
-                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                <a 
+                  href={about.linkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  onClick={() => analyticsService.trackEvent('linkedin_click')}
+                  className="w-10 h-10 rounded-xl bg-stone-900 border border-stone-800 hover:border-orange-500/40 hover:text-orange-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md"
+                >
                   <FaLinkedin size={18} />
                 </a>
               )}

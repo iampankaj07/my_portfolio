@@ -5,6 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { fetchBlogPostById, submitBlogFeedback, BlogPost } from '../services/blogService';
 import PageTransition from '../components/ui/PageTransition';
+import { analyticsService } from '../services/analyticsService';
 
 export const BlogDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -26,6 +27,11 @@ export const BlogDetailPage: React.FC = () => {
                 const fetchedPost = await fetchBlogPostById(id);
                 if (fetchedPost) {
                     setPost(fetchedPost);
+                    // Track blog read event
+                    analyticsService.trackEvent('blog_read', {
+                        blogId: fetchedPost.id,
+                        blogTitle: fetchedPost.title
+                    });
                 } else {
                     setError('Blog post not found.');
                 }

@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import AnimatedCard from './AnimatedCard';
 import { useProjectCard } from '../../hooks/useProjectCard';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { analyticsService } from '../../services/analyticsService';
 
 export const ProjectCard: React.FC<{ project: any; index?: number }> = ({ project, index = 0 }) => {
     const ref = useRef<HTMLDivElement | null>(null);
@@ -9,7 +10,10 @@ export const ProjectCard: React.FC<{ project: any; index?: number }> = ({ projec
 
     return (
         <AnimatedCard ref={ref as any} index={index} className="project-card">
-            <div className="group">
+            <div 
+                className="group cursor-pointer"
+                onClick={() => analyticsService.trackEvent('project_open', { projectId: project.id, projectName: project.title })}
+            >
                 <div className="relative h-48 overflow-hidden project-image-mask">
                     <div className="absolute inset-0 project-overlay z-10 pointer-events-none" aria-hidden></div>
                     <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="w-full h-full object-cover transform transition-transform duration-700" />
