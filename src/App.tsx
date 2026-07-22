@@ -22,9 +22,11 @@ import AdminExperiences from './pages/admin/AdminExperiences';
 import ExperienceForm from './pages/admin/ExperienceForm';
 import AdminContacts from './pages/admin/AdminContacts';
 import ContactForm from './pages/admin/ContactForm';
+import AboutBioForm from './pages/admin/AboutBioForm';
 import PageTransition from './components/ui/PageTransition';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
+import Footer from './components/Footer';
 
 // Home page component
 function HomePage() {
@@ -52,6 +54,7 @@ function HomePage() {
       <Experience />
       <Education />
       <Contact />
+      <Footer />
     </div>
   );
 }
@@ -184,6 +187,22 @@ function App() {
           element={
             <ProtectedRoute>
               <PageTransition><ContactForm /></PageTransition>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/about-bio/new"
+          element={
+            <ProtectedRoute>
+              <PageTransition><AboutBioForm /></PageTransition>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/about-bio/:id/edit"
+          element={
+            <ProtectedRoute>
+              <PageTransition><AboutBioForm /></PageTransition>
             </ProtectedRoute>
           }
         />

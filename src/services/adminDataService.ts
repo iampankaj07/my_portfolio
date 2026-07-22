@@ -322,3 +322,79 @@ export const contactInfoAdminService = {
     }
   },
 };
+
+// About Collection Management
+export const aboutAdminService = {
+  getAboutDocs: async () => {
+    try {
+      const querySnapshot = await getDocs(collection(db, 'about'));
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  getAboutDoc: async (id: string): Promise<any> => {
+    try {
+      const docSnapshot = await getDoc(doc(db, 'about', id));
+      if (!docSnapshot.exists()) {
+        throw new Error('About document not found');
+      }
+      return { id: docSnapshot.id, ...docSnapshot.data() };
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  getLatestAbout: async () => {
+    try {
+      const q = query(collection(db, 'about'), orderBy('updatedAt', 'desc'), limit(1));
+      const querySnapshot = await getDocs(q);
+      if (querySnapshot.empty) {
+        // Try fallback
+        const fallback = await getDocs(collection(db, 'about'));
+        if (fallback.empty) return null;
+        return { id: fallback.docs[0].id, ...fallback.docs[0].data() };
+      }
+      const docItem = querySnapshot.docs[0];
+      return { id: docItem.id, ...docItem.data() };
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  addAbout: async (aboutData: any) => {
+    try {
+      const docRef = await addDoc(collection(db, 'about'), {
+        ...aboutData,
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      return docRef.id;
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  updateAbout: async (id: string, aboutData: any) => {
+    try {
+      await updateDoc(doc(db, 'about', id), {
+        ...aboutData,
+        updatedAt: Timestamp.now(),
+      });
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  deleteAbout: async (id: string) => {
+    try {
+      await deleteDoc(doc(db, 'about', id));
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+};
