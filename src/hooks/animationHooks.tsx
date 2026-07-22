@@ -3,8 +3,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+gsap.config({
+    nullTargetWarn: false
+});
 
-const DEFAULT_DURATION = 1.0;
+const DEFAULT_DURATION = 0.8;
 const DEFAULT_EASE = 'power3.out';
 
 export function useFadeUp(ref: RefObject<HTMLElement>, opts: { delay?: number; duration?: number; stagger?: number } = {}) {
@@ -20,11 +23,10 @@ export function useFadeUp(ref: RefObject<HTMLElement>, opts: { delay?: number; d
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 ref.current,
-                { autoAlpha: 0, y: 80, filter: 'blur(8px)', scale: 0.98 },
+                { autoAlpha: 0, y: 30, scale: 0.98 },
                 {
                     autoAlpha: 1,
                     y: 0,
-                    filter: 'blur(0px)',
                     scale: 1,
                     duration: opts.duration ?? DEFAULT_DURATION,
                     ease: DEFAULT_EASE,
@@ -55,8 +57,8 @@ export function useStagger(containerRef: RefObject<HTMLElement>, selector = '.st
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 items,
-                { autoAlpha: 0, y: 40, scale: 0.96 },
-                { autoAlpha: 1, y: 0, scale: 1, duration: opts.duration ?? 0.9, ease: opts.ease ?? DEFAULT_EASE, stagger: 0.1, scrollTrigger: { trigger: containerRef.current, start: 'top 85%', toggleActions: 'play none none none' } }
+                { autoAlpha: 0, y: 20, scale: 0.98 },
+                { autoAlpha: 1, y: 0, scale: 1, duration: opts.duration ?? DEFAULT_DURATION, ease: opts.ease ?? DEFAULT_EASE, stagger: 0.1, scrollTrigger: { trigger: containerRef.current, start: 'top 85%', toggleActions: 'play none none none' } }
             );
         }, containerRef.current);
 

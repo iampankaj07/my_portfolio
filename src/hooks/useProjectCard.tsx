@@ -15,19 +15,19 @@ export function useProjectCard(ref: RefObject<HTMLElement>) {
         const title = el.querySelector('.project-title') as HTMLElement | null;
 
         function onEnter() {
-            if (img) gsap.to(img, { scale: 1.12, duration: 0.8, ease: 'power3.out' });
-            if (overlay) gsap.to(overlay, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' });
-            if (chips.length) gsap.fromTo(chips, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.5, ease: 'power3.out' });
-            if (cta) gsap.to(cta, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out' });
-            if (title) gsap.to(title, { y: -6, duration: 0.45, ease: 'power3.out' });
+            if (img) gsap.to(img, { scale: 1.06, duration: 0.25, ease: 'power3.out' });
+            if (overlay) gsap.to(overlay, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power3.out' });
+            if (chips.length) gsap.fromTo(chips, { y: 4, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.04, duration: 0.25, ease: 'power3.out' });
+            if (cta) gsap.to(cta, { y: 0, autoAlpha: 1, duration: 0.25, ease: 'power3.out' });
+            if (title) gsap.to(title, { y: -3, duration: 0.25, ease: 'power3.out' });
         }
 
         function onLeave() {
-            if (img) gsap.to(img, { scale: 1, duration: 0.9, ease: 'power3.out' });
-            if (overlay) gsap.to(overlay, { autoAlpha: 0, y: 8, duration: 0.6, ease: 'power3.out' });
-            if (chips.length) gsap.to(chips, { y: 8, autoAlpha: 0, stagger: 0.04, duration: 0.35, ease: 'power3.out' });
-            if (cta) gsap.to(cta, { y: 8, autoAlpha: 0, duration: 0.35, ease: 'power3.out' });
-            if (title) gsap.to(title, { y: 0, duration: 0.45, ease: 'power3.out' });
+            if (img) gsap.to(img, { scale: 1, duration: 0.25, ease: 'power3.out' });
+            if (overlay) gsap.to(overlay, { autoAlpha: 0, y: 4, duration: 0.25, ease: 'power3.out' });
+            if (chips.length) gsap.to(chips, { y: 4, autoAlpha: 0, stagger: 0.02, duration: 0.2, ease: 'power3.out' });
+            if (cta) gsap.to(cta, { y: 4, autoAlpha: 0, duration: 0.2, ease: 'power3.out' });
+            if (title) gsap.to(title, { y: 0, duration: 0.25, ease: 'power3.out' });
         }
 
         el.addEventListener('mouseenter', onEnter);

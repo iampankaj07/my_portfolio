@@ -157,7 +157,7 @@ body {
   perspective: 1200px;
   background-clip: padding-box;
   border-radius: 12px;
-  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s;
 }
 
 .animated-card::before {

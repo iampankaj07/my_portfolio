@@ -7,7 +7,6 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Education from './components/Education';
-import Blog from './components/Blog';
 import Contact from './components/Contact';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminLogin from './pages/AdminLogin';
@@ -23,6 +22,8 @@ import AdminExperiences from './pages/admin/AdminExperiences';
 import ExperienceForm from './pages/admin/ExperienceForm';
 import AdminContacts from './pages/admin/AdminContacts';
 import ContactForm from './pages/admin/ContactForm';
+import PageTransition from './components/ui/PageTransition';
+import BlogPage from './pages/BlogPage';
 
 // Home page component
 function HomePage() {
@@ -49,7 +50,6 @@ function HomePage() {
       <Skills />
       <Experience />
       <Education />
-      <Blog />
       <Contact />
     </div>
   );
@@ -60,15 +60,16 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
 
         {/* Admin Routes */}
-        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin" element={<PageTransition><AdminLogin /></PageTransition>} />
         <Route
           path="/admin/dashboard"
           element={
             <ProtectedRoute>
-              <AdminDashboard />
+              <PageTransition><AdminDashboard /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -76,7 +77,7 @@ function App() {
           path="/admin/messages"
           element={
             <ProtectedRoute>
-              <AdminMessages />
+              <PageTransition><AdminMessages /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -86,7 +87,7 @@ function App() {
           path="/admin/blogs"
           element={
             <ProtectedRoute>
-              <AdminBlogs />
+              <PageTransition><AdminBlogs /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -94,7 +95,7 @@ function App() {
           path="/admin/blogs/new"
           element={
             <ProtectedRoute>
-              <BlogForm />
+              <PageTransition><BlogForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -102,7 +103,7 @@ function App() {
           path="/admin/blogs/:id/edit"
           element={
             <ProtectedRoute>
-              <BlogForm />
+              <PageTransition><BlogForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -112,7 +113,7 @@ function App() {
           path="/admin/projects"
           element={
             <ProtectedRoute>
-              <AdminProjects />
+              <PageTransition><AdminProjects /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -120,7 +121,7 @@ function App() {
           path="/admin/projects/new"
           element={
             <ProtectedRoute>
-              <ProjectForm />
+              <PageTransition><ProjectForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -128,7 +129,7 @@ function App() {
           path="/admin/projects/:id/edit"
           element={
             <ProtectedRoute>
-              <ProjectForm />
+              <PageTransition><ProjectForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -138,7 +139,7 @@ function App() {
           path="/admin/skills"
           element={
             <ProtectedRoute>
-              <AdminSkills />
+              <PageTransition><AdminSkills /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -146,7 +147,7 @@ function App() {
           path="/admin/skills/new"
           element={
             <ProtectedRoute>
-              <SkillForm />
+              <PageTransition><SkillForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -154,7 +155,7 @@ function App() {
           path="/admin/skills/:id/edit"
           element={
             <ProtectedRoute>
-              <SkillForm />
+              <PageTransition><SkillForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -164,7 +165,7 @@ function App() {
           path="/admin/about"
           element={
             <ProtectedRoute>
-              <AdminContacts />
+              <PageTransition><AdminContacts /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -172,7 +173,7 @@ function App() {
           path="/admin/about/new"
           element={
             <ProtectedRoute>
-              <ContactForm />
+              <PageTransition><ContactForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -180,7 +181,7 @@ function App() {
           path="/admin/about/:id/edit"
           element={
             <ProtectedRoute>
-              <ContactForm />
+              <PageTransition><ContactForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -190,7 +191,7 @@ function App() {
           path="/admin/experiences"
           element={
             <ProtectedRoute>
-              <AdminExperiences />
+              <PageTransition><AdminExperiences /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -198,7 +199,7 @@ function App() {
           path="/admin/experiences/new"
           element={
             <ProtectedRoute>
-              <ExperienceForm />
+              <PageTransition><ExperienceForm /></PageTransition>
             </ProtectedRoute>
           }
         />
@@ -206,7 +207,7 @@ function App() {
           path="/admin/experiences/:id/edit"
           element={
             <ProtectedRoute>
-              <ExperienceForm />
+              <PageTransition><ExperienceForm /></PageTransition>
             </ProtectedRoute>
           }
         />

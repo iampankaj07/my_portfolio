@@ -22,18 +22,18 @@ export function useCardHover(ref: RefObject<HTMLElement>, opts: { intensity?: nu
             const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
             const rotateX = (-y * intensity) / 2;
             const rotateY = (x * intensity) / 2;
-            gsap.to(el, { rotationX: rotateX, rotationY: rotateY, x: x * intensity, y: y * intensity * 0.4, scale: 1.02, ease: 'power3.out', duration: 0.5, transformPerspective: 800, transformOrigin: 'center' });
-            if (lightEl) gsap.to(lightEl, { x: (x + 0.5) * rect.width, y: (y + 0.5) * rect.height, opacity: 0.9, duration: 0.3, ease: 'power3.out' });
+            gsap.to(el, { rotationX: rotateX, rotationY: rotateY, x: x * intensity, y: y * intensity * 0.4, scale: 1.02, ease: 'power3.out', duration: 0.25, transformPerspective: 800, transformOrigin: 'center' });
+            if (lightEl) gsap.to(lightEl, { x: (x + 0.5) * rect.width, y: (y + 0.5) * rect.height, opacity: 0.9, duration: 0.25, ease: 'power3.out' });
         }
 
         function onEnter() {
-            gsap.to(el, { scale: 1.02, boxShadow: '0 20px 50px rgba(2,6,23,0.5)', duration: 0.35, ease: 'power3.out' });
-            if (lightEl) gsap.to(lightEl, { opacity: 0.9, duration: 0.35 });
+            gsap.to(el, { scale: 1.02, duration: 0.25, ease: 'power3.out' });
+            if (lightEl) gsap.to(lightEl, { opacity: 0.9, duration: 0.25 });
         }
 
         function onLeave() {
-            gsap.to(el, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: 1, boxShadow: '0 6px 20px rgba(2,6,23,0.3)', duration: 0.6, ease: 'power3.out' });
-            if (lightEl) gsap.to(lightEl, { opacity: 0, duration: 0.6 });
+            gsap.to(el, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: 1, duration: 0.25, ease: 'power3.out' });
+            if (lightEl) gsap.to(lightEl, { opacity: 0, duration: 0.25 });
         }
 
         el.addEventListener('mousemove', onMove);

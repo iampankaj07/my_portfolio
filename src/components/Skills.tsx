@@ -46,7 +46,7 @@ const Skills = () => {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {skills.map((skill, index) => (
-              <AnimatedCard key={skill.id} index={index} className={`flex flex-col items-center p-6 reveal reveal-up ${isVisible ? 'is-visible' : ''}`}>
+              <AnimatedCard key={skill.id} index={index} className="flex flex-col items-center p-6">
                 <div className="mb-4 relative">
                   <div className="absolute inset-0 bg-cyan-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500"></div>
                   <img
