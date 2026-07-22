@@ -96,7 +96,7 @@ export default function ProjectForm() {
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/projects')}
-                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -106,13 +106,13 @@ export default function ProjectForm() {
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="bg-stone-900 rounded-lg p-6 border border-stone-800 space-y-6">
+                    <div className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Title *
@@ -124,7 +124,7 @@ export default function ProjectForm() {
                                 onChange={handleChange}
                                 placeholder="Enter project title"
                                 required
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -139,7 +139,7 @@ export default function ProjectForm() {
                                 placeholder="Enter project description"
                                 required
                                 rows={4}
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
                             />
                         </div>
 
@@ -155,7 +155,7 @@ export default function ProjectForm() {
                                     onChange={handleChange}
                                     placeholder="e.g., React, Node.js, Firebase"
                                     required
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
 
@@ -169,7 +169,7 @@ export default function ProjectForm() {
                                     value={formData.image}
                                     onChange={handleChange}
                                     placeholder="https://example.com/image.jpg"
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
                         </div>
@@ -185,7 +185,7 @@ export default function ProjectForm() {
                                     value={formData.demo}
                                     onChange={handleChange}
                                     placeholder="https://example.com"
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
 
@@ -199,7 +199,7 @@ export default function ProjectForm() {
                                     value={formData.github}
                                     onChange={handleChange}
                                     placeholder="https://github.com/..."
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
                         </div>
@@ -208,7 +208,7 @@ export default function ProjectForm() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
+                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-xl transition"
                             >
                                 <FiSave size={20} />
                                 {saving ? 'Saving...' : 'Save Project'}
@@ -216,7 +216,7 @@ export default function ProjectForm() {
                             <button
                                 type="button"
                                 onClick={() => navigate('/admin/projects')}
-                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
+                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-xl transition"
                             >
                                 Cancel
                             </button>
@@ -225,14 +225,14 @@ export default function ProjectForm() {
                 </form>
 
                 {/* Bulk JSON uploader */}
-                <div className="mt-8 bg-stone-900 rounded-lg p-6 border border-stone-800">
+                <div className="mt-8 bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg">
                     <h2 className="text-xl font-semibold text-white mb-4">Bulk add projects (JSON)</h2>
                     <p className="text-sm text-stone-400 mb-2">Paste an array of project objects (same shape as your projects list) and click import.</p>
                     <textarea
                         value={bulkJson}
                         onChange={(e) => setBulkJson(e.target.value)}
                         rows={8}
-                        className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
+                        className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
                         placeholder='[ { "id": "13", "title": "New Project", "description": "...", "image": "...", "technologies": ["..."], "github": "", "demo": "" } ]'
                     />
                     <div className="flex gap-4 pt-4">
@@ -261,7 +261,7 @@ export default function ProjectForm() {
                                 }
                             }}
                             disabled={bulkLoading}
-                            className="px-6 py-2 bg-green-600 hover:bg-green-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
+                            className="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/10 disabled:bg-stone-800 text-white font-semibold rounded-xl transition"
                         >
                             {bulkLoading ? 'Importing...' : 'Import JSON'}
                         </button>

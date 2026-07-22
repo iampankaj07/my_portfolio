@@ -25,35 +25,44 @@ export default function AdminLogin() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-stone-950 to-stone-900 flex items-center justify-center p-4">
-            <div className="w-full max-w-md">
-                <div className="bg-stone-900 rounded-lg shadow-2xl p-8 border border-stone-800">
-                    <h1 className="text-3xl font-bold text-white mb-2 text-center">Admin Panel</h1>
-                    <p className="text-stone-400 text-center mb-8">Sign in to manage your portfolio</p>
+        <div className="min-h-screen bg-stone-950 flex items-center justify-center p-4 relative overflow-hidden">
+            {/* Background design accents */}
+            <div className="absolute -top-40 -left-40 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-violet-500/5 rounded-full blur-3xl"></div>
+
+            <div className="w-full max-w-md relative z-10">
+                <div className="bg-stone-900 rounded-2xl shadow-xl p-8 border border-stone-850">
+                    <div className="mb-8 text-center">
+                        <div className="w-12 h-12 rounded-2xl bg-orange-600/10 border border-orange-500/20 flex items-center justify-center text-orange-500 font-extrabold text-lg mx-auto mb-4">
+                            PD
+                        </div>
+                        <h1 className="text-2xl font-extrabold text-stone-50 tracking-tight">Admin System</h1>
+                        <p className="text-stone-400 text-xs mt-1">Authenticate to manage portfolio assets</p>
+                    </div>
 
                     {error && (
-                        <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
-                            <p className="text-red-400 text-sm">{error}</p>
+                        <div className="mb-6 p-4 bg-red-500/5 border border-red-500/20 rounded-xl text-center">
+                            <p className="text-red-400 text-xs font-semibold">{error}</p>
                         </div>
                     )}
 
-                    <form onSubmit={handleLogin} className="space-y-4">
-                        <div>
-                            <label className="block text-sm font-medium text-stone-300 mb-2">
+                    <form onSubmit={handleLogin} className="space-y-5">
+                        <div className="space-y-1.5">
+                            <label className="block text-xs font-semibold text-stone-400 uppercase tracking-wider">
                                 Email Address
                             </label>
                             <input
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                placeholder="admin@example.com"
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition"
+                                placeholder="name@domain.com"
+                                className="w-full px-4 py-3 bg-stone-950 border border-stone-850 rounded-xl text-stone-100 placeholder-stone-600 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition text-sm"
                                 required
                             />
                         </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-stone-300 mb-2">
+                        <div className="space-y-1.5">
+                            <label className="block text-xs font-semibold text-stone-400 uppercase tracking-wider">
                                 Password
                             </label>
                             <input
@@ -61,7 +70,7 @@ export default function AdminLogin() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="••••••••"
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition"
+                                className="w-full px-4 py-3 bg-stone-950 border border-stone-850 rounded-xl text-stone-100 placeholder-stone-600 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition text-sm"
                                 required
                             />
                         </div>
@@ -69,19 +78,23 @@ export default function AdminLogin() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-700 text-white font-semibold rounded-lg transition duration-200"
+                            className="w-full py-3 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-bold rounded-xl transition duration-200 shadow-lg shadow-orange-600/15 text-sm"
                         >
-                            {loading ? 'Signing in...' : 'Sign In'}
+                            {loading ? (
+                                <div className="flex items-center justify-center gap-2">
+                                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                    <span>Verifying...</span>
+                                </div>
+                            ) : 'Access Dashboard'}
                         </button>
                     </form>
 
-                    <div className="mt-6 p-4 bg-stone-800/50 rounded-lg border border-stone-700">
-                        <p className="text-xs text-stone-400 mb-2">
-                            <strong>Demo Credentials (if setup):</strong>
+                    <div className="mt-8 p-4 bg-stone-950/60 rounded-xl border border-stone-850">
+                        <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider mb-2">
+                            Access Info
                         </p>
-                        <p className="text-xs text-stone-500">
-                            Email: admin@example.com<br />
-                            Password: admin123456
+                        <p className="text-xs text-stone-500 leading-relaxed">
+                            Use register credentials to edit projects, modify personal info bio text, or update messages inbox.
                         </p>
                     </div>
                 </div>

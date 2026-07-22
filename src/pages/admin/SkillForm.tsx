@@ -81,7 +81,7 @@ export default function SkillForm() {
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/skills')}
-                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -91,13 +91,13 @@ export default function SkillForm() {
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="bg-stone-900 rounded-lg p-6 border border-stone-800 space-y-6">
+                    <div className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Skill Name *
@@ -109,7 +109,7 @@ export default function SkillForm() {
                                 onChange={handleChange}
                                 placeholder="e.g., React, JavaScript, Python"
                                 required
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -124,7 +124,7 @@ export default function SkillForm() {
                                     value={formData.category}
                                     onChange={handleChange}
                                     placeholder="e.g., Frontend, Backend, DevOps"
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 />
                             </div>
 
@@ -136,7 +136,7 @@ export default function SkillForm() {
                                     name="proficiency"
                                     value={formData.proficiency}
                                     onChange={handleChange}
-                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                    className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                                 >
                                     <option value="Beginner">Beginner</option>
                                     <option value="Intermediate">Intermediate</option>
@@ -156,7 +156,7 @@ export default function SkillForm() {
                                 value={formData.icon}
                                 onChange={handleChange}
                                 placeholder="e.g., ⚛️ or https://icon-url.com"
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -164,7 +164,7 @@ export default function SkillForm() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
+                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-xl transition"
                             >
                                 <FiSave size={20} />
                                 {saving ? 'Saving...' : 'Save Skill'}
@@ -172,7 +172,7 @@ export default function SkillForm() {
                             <button
                                 type="button"
                                 onClick={() => navigate('/admin/skills')}
-                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
+                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-xl transition"
                             >
                                 Cancel
                             </button>

@@ -51,7 +51,7 @@ export default function AdminMessages() {
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/dashboard')}
-                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -59,7 +59,7 @@ export default function AdminMessages() {
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
@@ -73,7 +73,7 @@ export default function AdminMessages() {
                         {messages.map((msg) => (
                             <div
                                 key={msg.id}
-                                className="bg-stone-900 rounded-lg p-6 border border-stone-800 hover:border-stone-700 transition"
+                                className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg hover:border-stone-700 transition"
                             >
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex-1">
@@ -89,7 +89,7 @@ export default function AdminMessages() {
                                     </div>
                                     <button
                                         onClick={() => handleDelete(msg.id)}
-                                        className="p-2 hover:bg-red-600/20 rounded-lg text-red-400 hover:text-red-300 transition"
+                                        className="p-2 hover:bg-red-600/20 rounded-xl text-red-400 hover:text-red-300 transition"
                                     >
                                         <FiTrash2 size={20} />
                                     </button>

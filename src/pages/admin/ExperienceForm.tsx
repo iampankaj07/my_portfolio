@@ -83,7 +83,7 @@ export default function ExperienceForm() {
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/experiences')}
-                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -93,13 +93,13 @@ export default function ExperienceForm() {
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="bg-stone-900 rounded-lg p-6 border border-stone-800 space-y-6">
+                    <div className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-stone-300 mb-2">
                                 Job Title *
@@ -111,7 +111,7 @@ export default function ExperienceForm() {
                                 onChange={handleChange}
                                 placeholder="e.g., Senior Developer"
                                 required
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -126,7 +126,7 @@ export default function ExperienceForm() {
                                 onChange={handleChange}
                                 placeholder="e.g., Tech Company Inc."
                                 required
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -141,7 +141,7 @@ export default function ExperienceForm() {
                                 onChange={handleChange}
                                 placeholder="e.g., Jan 2020 - Dec 2022"
                                 required
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -155,7 +155,7 @@ export default function ExperienceForm() {
                                 value={formData.technologies}
                                 onChange={handleChange}
                                 placeholder="e.g., React, Node.js, MongoDB"
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             />
                         </div>
 
@@ -170,7 +170,7 @@ export default function ExperienceForm() {
                                 placeholder="Enter job description and responsibilities"
                                 required
                                 rows={6}
-                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
+                                className="w-full px-4 py-2 bg-stone-800 border border-stone-700 rounded-xl text-white placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
                             />
                         </div>
 
@@ -178,7 +178,7 @@ export default function ExperienceForm() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-lg transition"
+                                className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-stone-800 text-white font-semibold rounded-xl transition"
                             >
                                 <FiSave size={20} />
                                 {saving ? 'Saving...' : 'Save Experience'}
@@ -186,7 +186,7 @@ export default function ExperienceForm() {
                             <button
                                 type="button"
                                 onClick={() => navigate('/admin/experiences')}
-                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-lg transition"
+                                className="px-6 py-2 bg-stone-800 hover:bg-slate-600 text-white font-semibold rounded-xl transition"
                             >
                                 Cancel
                             </button>

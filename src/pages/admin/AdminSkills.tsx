@@ -50,7 +50,7 @@ export default function AdminSkills() {
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => navigate('/admin/dashboard')}
-                            className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                            className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                         >
                             <FiArrowLeft size={24} />
                         </button>
@@ -58,14 +58,14 @@ export default function AdminSkills() {
                     </div>
                     <button
                         onClick={() => navigate('/admin/skills/new')}
-                        className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition"
+                        className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl transition"
                     >
                         <FiPlus size={20} /> Add Skill
                     </button>
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
@@ -79,7 +79,7 @@ export default function AdminSkills() {
                         {skills.map((skill) => (
                             <div
                                 key={skill.id}
-                                className="bg-stone-900 rounded-lg p-6 border border-stone-800 hover:border-stone-700 transition"
+                                className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg hover:border-stone-700 transition"
                             >
                                 <div className="flex justify-between items-start mb-2">
                                     <div className="flex-1">

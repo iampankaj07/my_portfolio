@@ -51,7 +51,7 @@ export default function AdminBlogs() {
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => navigate('/admin/dashboard')}
-                            className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                            className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                         >
                             <FiArrowLeft size={24} />
                         </button>
@@ -59,14 +59,14 @@ export default function AdminBlogs() {
                     </div>
                     <button
                         onClick={() => navigate('/admin/blogs/new')}
-                        className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition"
+                        className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl transition"
                     >
                         <FiPlus size={20} /> Add Blog
                     </button>
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-4 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
@@ -80,7 +80,7 @@ export default function AdminBlogs() {
                         {blogs.map((blog) => (
                             <div
                                 key={blog.id}
-                                className="bg-stone-900 rounded-lg p-6 border border-stone-800 hover:border-stone-700 transition"
+                                className="bg-stone-900/60 backdrop-blur-md rounded-2xl p-6 border border-stone-800/60 shadow-lg hover:border-stone-700 transition"
                             >
                                 <div className="flex justify-between items-start">
                                     <div className="flex-1">
@@ -93,13 +93,13 @@ export default function AdminBlogs() {
                                     <div className="flex gap-2 ml-4">
                                         <button
                                             onClick={() => navigate(`/admin/blogs/${blog.id}/edit`)}
-                                            className="p-2 hover:bg-orange-600/20 rounded-lg text-orange-400 hover:text-orange-300 transition"
+                                            className="p-2 hover:bg-orange-600/20 rounded-xl text-orange-400 hover:text-orange-300 transition"
                                         >
                                             <FiEdit2 size={20} />
                                         </button>
                                         <button
                                             onClick={() => handleDelete(blog.id)}
-                                            className="p-2 hover:bg-red-600/20 rounded-lg text-red-400 hover:text-red-300 transition"
+                                            className="p-2 hover:bg-red-600/20 rounded-xl text-red-400 hover:text-red-300 transition"
                                         >
                                             <FiTrash2 size={20} />
                                         </button>

@@ -79,7 +79,7 @@ export default function AdminContacts() {
                 <div className="flex items-center gap-4 mb-8">
                     <button
                         onClick={() => navigate('/admin/dashboard')}
-                        className="p-2 hover:bg-stone-800 rounded-lg text-stone-300 hover:text-white transition"
+                        className="p-2 hover:bg-stone-800 rounded-xl text-stone-300 hover:text-white transition"
                     >
                         <FiArrowLeft size={24} />
                     </button>
@@ -87,7 +87,7 @@ export default function AdminContacts() {
                 </div>
 
                 {error && (
-                    <div className="mb-6 p-4 bg-red-500/10 border border-red-500 rounded-lg">
+                    <div className="mb-6 p-4 bg-red-500/10 border border-red-500 rounded-xl">
                         <p className="text-red-400">{error}</p>
                     </div>
                 )}
@@ -110,13 +110,13 @@ export default function AdminContacts() {
                                         <>
                                             <button
                                                 onClick={() => navigate(`/admin/about-bio/${aboutBio.id}/edit`)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-xl text-sm font-semibold transition"
                                             >
                                                 <FiEdit2 size={16} /> Edit Bio
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteAbout(aboutBio.id)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold transition"
                                             >
                                                 <FiTrash2 size={16} /> Delete
                                             </button>
@@ -124,7 +124,7 @@ export default function AdminContacts() {
                                     ) : (
                                         <button
                                             onClick={() => navigate('/admin/about-bio/new')}
-                                            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-sm font-semibold transition"
+                                            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl text-sm font-semibold transition"
                                         >
                                             <FiPlus size={16} /> Create About Bio
                                         </button>
@@ -189,13 +189,13 @@ export default function AdminContacts() {
                                         <>
                                             <button
                                                 onClick={() => navigate(`/admin/about/${contact.id}/edit`)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-stone-800 hover:bg-slate-600 text-white rounded-xl text-sm font-semibold transition"
                                             >
                                                 <FiEdit2 size={16} /> Edit Contact
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteContact(contact.id)}
-                                                className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-semibold transition"
+                                                className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold transition"
                                             >
                                                 <FiTrash2 size={16} /> Delete
                                             </button>
@@ -203,7 +203,7 @@ export default function AdminContacts() {
                                     ) : (
                                         <button
                                             onClick={() => navigate('/admin/about/new')}
-                                            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-sm font-semibold transition"
+                                            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl text-sm font-semibold transition"
                                         >
                                             <FiPlus size={16} /> Create Contact Info
                                         </button>
