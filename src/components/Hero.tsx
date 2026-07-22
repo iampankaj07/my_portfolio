@@ -143,107 +143,93 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-20 overflow-hidden relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <section id="home" ref={containerRef as any} className="min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
       {/* Animated background blobs and soft glow */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute -left-40 -top-20 w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-indigo-500 via-cyan-400 to-teal-300 opacity-20 gradient-glow filter blur-3xl floating"></div>
-        <div className="absolute -right-40 bottom-[-60px] w-[420px] h-[420px] rounded-full bg-gradient-to-br from-pink-500 via-rose-400 to-yellow-300 opacity-10 gradient-glow filter blur-3xl floating" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute -left-20 top-20 w-[450px] h-[450px] rounded-full bg-cyan-600/10 blur-3xl floating"></div>
+        <div className="absolute -right-20 bottom-10 w-[400px] h-[400px] rounded-full bg-indigo-600/10 blur-3xl floating" style={{ animationDelay: '2.5s' }}></div>
         <div className="noise-overlay absolute inset-0 pointer-events-none"></div>
       </div>
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 ref={headingRef} className="text-5xl md:text-7xl font-bold text-white mb-6 stagger">
-            {about?.name || 'Pankaj Dulal'}
-          </h1>
-          <p ref={subtitleRef} className="text-2xl md:text-3xl text-cyan-400 mb-8 font-semibold stagger">
-            {about?.role || 'Flutter Developer | Mobile App Developer'}
-          </p>
-          <p className="text-base md:text-lg text-slate-400 mb-12 max-w-3xl mx-auto italic stagger">
-            {about?.herodesc}
-          </p>
-
-          <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4 justify-center items-center stagger">
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cyan-500 text-white rounded-lg font-semibold hover:bg-cyan-600 transition-transform transform-gpu will-change-transform shadow-lg shadow-cyan-500/50"
-              aria-label="Contact"
-            >
-              <FaEnvelope size={18} />
-              Contact Me
-            </a>
-            <a
-              href="/pankaj-dulal-resume.pdf"
-              download
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-700 text-white rounded-lg font-semibold hover:bg-slate-600 transition-transform transform-gpu will-change-transform"
-              aria-label="Download CV"
-            >
-              <FaDownload size={18} />
-              Download CV
-            </a>
-          </div>
-          {/* Social links */}
-          <div className="mt-6 flex justify-center space-x-4">
-            {/* Github */}
-            {about?.github ? (
-              <a href={about.github} target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
-                <FaGithub size={20} className="text-white" />
-              </a>
-            ) : (
-              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
-                <FaGithub size={20} className="text-white" />
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center max-w-6xl mx-auto">
+          {/* Left Column: Bio Details */}
+          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div className="space-y-3">
+              <span className="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block stagger">
+                Welcome to my portfolio
               </span>
-            )}
-
-            {/* LinkedIn */}
-            {about?.linkedin ? (
-              <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
-                <FaLinkedin size={20} className="text-white" />
-              </a>
-            ) : (
-              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
-                <FaLinkedin size={20} className="text-white" />
-              </span>
-            )}
-
-            {/* Email */}
-            {about?.email ? (
-              <a href={`mailto:${about.email}`} className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition">
-                <FaEnvelope size={20} className="text-white" />
-              </a>
-            ) : (
-              <span className="p-3 rounded-full bg-white/5 opacity-40 pointer-events-none">
-                <FaEnvelope size={20} className="text-white" />
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Profile / avatar with parallax + glow */}
-        <div className="mt-12 flex justify-center">
-          <div ref={avatarRef} className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-white/6 shadow-2xl transform-gpu will-change-transform">
-            <div className="absolute inset-0 -z-10 flex items-center justify-center">
-              <div className="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-40 blur-[36px] gradient-glow"></div>
+              <h1 ref={headingRef} className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight stagger">
+                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">{about?.name || 'Pankaj Dulal'}</span>
+              </h1>
+              <p ref={subtitleRef} className="text-xl sm:text-2xl font-bold text-slate-300 stagger">
+                {about?.role || 'Flutter Developer | Mobile App Developer'}
+              </p>
             </div>
-            <img
-              src={about?.profileImage || profileHero}
-              alt={about?.name || 'Profile'}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-              onError={(e) => { (e.target as HTMLImageElement).src = profileFallback; }}
-            />
-          </div>
-        </div>
+            
+            <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 stagger">
+              {about?.herodesc || 'Building high-performance web systems and mobile applications with modern stacks and premium micro-animations.'}
+            </p>
 
-        {/* Scroll indicator */}
-        <div className="mt-8 flex justify-center">
-          <div className="scroll-indicator" aria-hidden>
-            <div className="dot"></div>
+            <div ref={buttonsRef} className="flex flex-wrap gap-4 justify-center lg:justify-start items-center pt-2 stagger">
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/25 transition-all active:scale-95 cursor-pointer"
+                aria-label="Contact"
+              >
+                <FaEnvelope size={16} />
+                Contact Me
+              </a>
+              <a
+                href="/pankaj-dulal-resume.pdf"
+                download
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
+                aria-label="Download CV"
+              >
+                <FaDownload size={15} />
+                Download CV
+              </a>
+            </div>
+
+            {/* Social links */}
+            <div className="flex justify-center lg:justify-start items-center gap-3.5 pt-4 stagger">
+              {about?.github && (
+                <a href={about.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                  <FaGithub size={18} />
+                </a>
+              )}
+              {about?.linkedin && (
+                <a href={about.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                  <FaLinkedin size={18} />
+                </a>
+              )}
+              {about?.email && (
+                <a href={`mailto:${about.email}`} className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 shadow-md">
+                  <FaEnvelope size={18} />
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Avatar/Profile */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end items-center">
+            <div ref={avatarRef} className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl transform-gpu will-change-transform bg-slate-900/40 backdrop-blur-sm p-4">
+              <div className="absolute inset-0 -z-10 flex items-center justify-center">
+                <div className="w-[80%] h-[80%] rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 opacity-25 blur-3xl"></div>
+              </div>
+              <img
+                src={about?.profileImage || profileHero}
+                alt={about?.name || 'Profile'}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover rounded-2xl"
+                onError={(e) => { (e.target as HTMLImageElement).src = profileFallback; }}
+              />
+            </div>
           </div>
         </div>
       </div>

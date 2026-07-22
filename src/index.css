@@ -15,13 +15,50 @@ html {
 
 body {
   background-color: #0f172a; /* bg-slate-900 */
-  color: white;
+  color: #e2e8f0; /* slate-200 */
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 72px);
+}
+
+h2 {
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+h3 {
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+/* Premium Layout Helpers */
+.section-padding {
+  padding-top: clamp(96px, 12vw, 144px);
+  padding-bottom: clamp(96px, 12vw, 144px);
+}
+
+.premium-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .reveal {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -156,8 +193,16 @@ body {
   transform-style: preserve-3d;
   perspective: 1200px;
   background-clip: padding-box;
-  border-radius: 12px;
-  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s;
+  border-radius: 18px;
+  background-color: rgba(30, 41, 59, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.3);
+}
+
+.animated-card:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.1);
 }
 
 .animated-card::before {
@@ -165,9 +210,9 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 1px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
 }

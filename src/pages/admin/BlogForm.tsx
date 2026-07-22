@@ -12,6 +12,7 @@ export default function BlogForm() {
         author: '',
         category: '',
         image: '',
+        readTime: '',
     });
     const [loading, setLoading] = useState(!!id);
     const [saving, setSaving] = useState(false);
@@ -34,6 +35,7 @@ export default function BlogForm() {
                     author: blog.author || '',
                     category: blog.category || '',
                     image: blog.image || '',
+                    readTime: blog.readTime || '',
                 });
             }
         } catch (err: any) {
@@ -55,11 +57,36 @@ export default function BlogForm() {
         setSaving(true);
         setError('');
 
+        // Auto-generate fields to keep the public feed high-quality
+        const words = formData.content.trim().split(/\s+/).length;
+        const autoReadTime = formData.readTime.trim() || (Math.max(1, Math.ceil(words / 200)) + " min read");
+        
+        // Strip markdown or HTML if any, and extract excerpt
+        const plainText = formData.content.replace(/[#*`_]/g, '');
+        const autoExcerpt = plainText.substring(0, 140).trim() + (plainText.length > 140 ? '...' : '');
+        
+        const autoDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+        const fallbackImage = formData.image.trim() || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80';
+
+        const submitData = {
+            ...formData,
+            image: fallbackImage,
+            excerpt: autoExcerpt,
+            readTime: autoReadTime,
+            date: autoDate
+        };
+
         try {
             if (id) {
-                await blogAdminService.updateBlog(id, formData);
+                // If editing, preserve the original date if it exists
+                const blogs = await blogAdminService.getBlogs();
+                const existing = blogs.find((b: any) => b.id === id);
+                if (existing && existing.date) {
+                    submitData.date = existing.date;
+                }
+                await blogAdminService.updateBlog(id, submitData);
             } else {
-                await blogAdminService.addBlog(formData);
+                await blogAdminService.addBlog(submitData);
             }
             navigate('/admin/blogs');
         } catch (err: any) {
@@ -130,7 +157,7 @@ export default function BlogForm() {
                             />
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-slate-300 mb-2">
                                     Category
@@ -155,6 +182,20 @@ export default function BlogForm() {
                                     value={formData.image}
                                     onChange={handleChange}
                                     placeholder="https://example.com/image.jpg"
+                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                    Read Time
+                                </label>
+                                <input
+                                    type="text"
+                                    name="readTime"
+                                    value={formData.readTime}
+                                    onChange={handleChange}
+                                    placeholder="e.g., 5 min read"
                                     className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                                 />
                             </div>

@@ -30,7 +30,7 @@ export const blogAdminService = {
 
   addBlog: async (blogData: any) => {
     try {
-      const docRef = await addDoc(collection(db, 'blogs'), {
+      const docRef = await addDoc(collection(db, 'blog'), {
         ...blogData,
         createdAt: Timestamp.now(),
         updatedAt: Timestamp.now(),
@@ -43,7 +43,7 @@ export const blogAdminService = {
 
   updateBlog: async (id: string, blogData: any) => {
     try {
-      await updateDoc(doc(db, 'blogs', id), {
+      await updateDoc(doc(db, 'blog', id), {
         ...blogData,
         updatedAt: Timestamp.now(),
       });
@@ -54,7 +54,7 @@ export const blogAdminService = {
 
   deleteBlog: async (id: string) => {
     try {
-      await deleteDoc(doc(db, 'blogs', id));
+      await deleteDoc(doc(db, 'blog', id));
     } catch (error: any) {
       throw new Error(error.message);
     }

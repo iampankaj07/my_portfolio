@@ -18,7 +18,7 @@ export const AnimatedCard = forwardRef<HTMLDivElement, AnimatedCardProps>(
         useImperativeHandle(forwardedRef, () => localRef.current!);
 
         return (
-            <div ref={localRef} className={`animated-card relative bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-all will-change-transform ${className}`}>
+            <div ref={localRef} className={`animated-card relative overflow-hidden transition-all will-change-transform ${className}`}>
                 {children}
             </div>
         );
