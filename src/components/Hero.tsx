@@ -114,6 +114,7 @@ import { FaEnvelope, FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useFadeUp, useParallax, useStagger } from '../hooks/animationHooks';
 import profileHero from '../assets/profile-hero.png';
 import profileFallback from '../assets/profile.jpg';
+import resumePdf from '../assets/Pankaj-Dulal-Resume.pdf';
 import { getAbout, AboutInfo } from '../services/aboutService';
 
 export default function Hero() {
@@ -185,8 +186,8 @@ export default function Hero() {
                 Contact Me
               </a>
               <a
-                href="/pankaj-dulal-resume.pdf"
-                download
+                href={resumePdf}
+                download="Pankaj-Dulal-Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-stone-800 hover:bg-stone-700 border border-stone-700/80 text-white rounded-xl font-bold transition-all active:scale-95 cursor-pointer"
                 aria-label="Download CV"
               >
